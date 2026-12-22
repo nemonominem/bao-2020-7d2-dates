@@ -1,0 +1,649 @@
+{
+  "author": "Independently date the 7D2 antibody work",
+  "written": "2026-12-18",
+  "lane": "explorer",
+  "sources_added": [
+    {
+      "claim": "Nature's own publication history for the paper is Received 2 February 2020, Accepted 24 April 2020, Published online 7 May 2020. This is printed on the publisher PDF and no longer rests on Relman's assertion. It upgrades E03 from grade C to grade A as to the receipt date itself; it does not touch Relman's separate footnote-2 assumption that the 2 February version already contained the 7D2 data.",
+      "date": "2020-02-02",
+      "grade": "A",
+      "source": "Publisher PDF, https://www.nature.com/articles/s41586-020-2312-y.pdf, publication-history block on the final page, read 18 Dec 2026."
+    },
+    {
+      "claim": "bioRxiv v1 already names 7D2. Its Methods head a subsection 'Laboratory preparation of the antibody of 2019-nCoV Spike-1 (S1) protein' and list 'mouse monoclonal 7D2, laboratory preparation, 1:200'. Because the bioRxiv DOI stem 2020.02.07 is the submission-side identifier (E02), the 7D2 data were written up by 7 February 2020 at grade A, independently of any assumption about the content of the 2 February Nature submission. This makes anchor A2 secure without Relman.",
+      "date": "2020-02-07",
+      "grade": "A",
+      "source": "bioRxiv 10.1101/2020.02.07.939389v1 full text, Methods, 'Laboratory preparation of the antibody' and 'Immunofluorescence' subsections, read 18 Dec 2026."
+    },
+    {
+      "claim": "bioRxiv v1 contains NO immunohistochemistry and no paraffin sections. Histology in v1 is H&E on 10 micron frozen sections, and the only antigen detection is immunofluorescence, with 7D2 at 1:200. Formalin-fixed paraffin-embedded IHC using 7D2 appears for the first time in v3 and in the Nature version. The version that existed at submission therefore required only an IF-capable supernatant on frozen tissue, not a validated FFPE IHC protocol.",
+      "date": "2020-02-07",
+      "grade": "A",
+      "source": "bioRxiv 10.1101/2020.02.07.939389 v1 Methods compared with v3 Methods ('the sections were incubated with 7D2 monoclonal antibody (laboratory preparation) at 4 C overnight'), both read 18 Dec 2026."
+    },
+    {
+      "claim": "No catalogue number is ever given for the immunogen. The sole Sino Biological catalogue number in the paper, 40591-V08H, is given for the ELISA screening antigen, and it appears only from bioRxiv v3 onward; v1 names Sino Biological for both the immunogen and the ELISA antigen but gives no catalogue number for either. The commercial provenance of the screening antigen was therefore added during revision, after 23 February 2020.",
+      "date": "2020-02-23",
+      "grade": "A",
+      "source": "bioRxiv v1 vs v3 Methods: v3 ELISA reads 'Spike 1 protein of SARS-CoV-2 (0.1ug/100 uL, Sino Biological, 40591-V08H)'; v1 has no catalogue number. Read 18 Dec 2026."
+    },
+    {
+      "claim": "Sino Biological catalogue 40591-V08H is expressed in HEK293 from accession YP_009724390.1, Val16 to Arg685 with a C-terminal polyhistidine tag. YP_009724390.1 is the RefSeq protein of the Wuhan-Hu-1 reference genome, a record that did not exist before mid-January 2020. The catalogued product as described therefore cannot have been the immunogen for any immunisation begun in 2019.",
+      "grade": "A",
+      "source": "Sino Biological datasheet, https://cdn1.sinobiological.com/reagent/40591-V08H.pdf, 'Molecule Description' block, read 18 Dec 2026."
+    },
+    {
+      "claim": "The Nature Reporting Summary lists 7D2 as made in-house and validated solely by reference to a supplementary figure, which is Extended Data Fig. 5, an ELISA titre against SARS-CoV-2 S1. No isotype, no immunogen catalogue number, no epitope and no cross-reactivity data are given in the journal's own antibody-validation field, where every other antibody in the study is validated by a supplier product link.",
+      "grade": "A",
+      "source": "Nature Reporting Summary for 10.1038/s41586-020-2312-y, 41586_2020_2312_MOESM2_ESM.pdf, Antibodies section, read 18 Dec 2026."
+    },
+    {
+      "claim": "The animal protocol named in the paper is IACUC approval BLL20001, Institute of Laboratory Animal Science, Peking Union Medical College. That protocol covers the hACE2 challenge experiment. No protocol number or approval date is given anywhere for the separate mouse immunisation that produced 7D2.",
+      "grade": "A",
+      "source": "Nature Reporting Summary, 41586_2020_2312_MOESM2_ESM.pdf, 'Animals and other organisms' section, read 18 Dec 2026."
+    },
+    {
+      "claim": "Published accelerated immunisation protocols reach a screened, antigen-specific hybridoma supernatant in roughly 15 to 22 days, not 42 to 45. Kilpatrick et al. 1997 states that 'Immunizations somatic fusion, screening and isolation of affinity matured IgG secreting monoclonal antibody cell lines occur within a one month time period', with a day 0 / 2 / 4 variant fused on day 7. Cold Spring Harbor Protocols give RIMMS as five subcutaneous immunisations over 11 days with fusion on day 13, and Greenfield's Antibodies ch.7 puts the first screenable wells at day 7 to 8 post-fusion. Single-injection iliac lymph node methods give fusable nodes at day 14 from one injection. Anchor A4 is therefore one schedule, not a floor.",
+      "grade": "A",
+      "source": "Kilpatrick KE et al., Hybridoma 16:381-389 (1997), doi 10.1089/hyb.1997.16.381, abstract; CSH Protocols doi 10.1101/pdb.prot100313 and doi 10.1101/pdb.top100180; Greenfield, Antibodies: A Laboratory Manual 2nd ed., ch.7; Sado Y et al., Acta Histochem Cytochem 39:89-94 (2006), doi 10.1267/ahc.06001."
+    },
+    {
+      "claim": "Conventional schedules of the kind described in E08 land well past 43 days in practice. The OHSU hybridoma core schedules supernatants on day 66 and results on day 70; Thermo Fisher's published custom schedule reaches ELISA screening and supernatant delivery on day 94; Greenfield states the process 'seldom takes less than 2 months'. If E08 describes a conventional schedule accurately, 43 days is the optimistic end of it, not the expected value.",
+      "grade": "B",
+      "source": "OHSU Flow Cytometry Core hybridoma generation schedule; Thermo Fisher custom monoclonal antibody production schedule page; Greenfield, Antibodies 2nd ed. ch.7. All read 18 Dec 2026."
+    },
+    {
+      "claim": "Sino Biological's own public statement is 12 days, not 11. Its SARS-CoV-2 antigen page carries a timeline entry 'Completed R&D of SARS-CoV-2 Viral Proteins (Spike, S1, S2, RBD protein) in 12 Days' and states the spike protein launched on 22 January, '12 days after the sequence is published'. Relman's article quotes 'a record 11 days'. The discrepancy is small but the figure is the company's, and the company says 12.",
+      "date": "2020-01-22",
+      "grade": "B",
+      "source": "https://www.sinobiological.com/research/virus/2019-ncov-antigen, timeline block, read 18 Dec 2026."
+    },
+    {
+      "claim": "No antibody clone designated 7D2 against any coronavirus spike exists in the pre-2020 literature. A PubMed search for 7D2 with monoclonal antibody or hybridoma, limited to publications up to 31 December 2019, returns 12 records, all unrelated: cardiac troponin I, human cytomegalovirus GP66 and pp65, rat CD53/OX-44, rabbit-mouse hybridoma lines, and a grasshopper growth-cone protein. 7D2 is a plate coordinate and is reused, but no coronavirus antecedent was found.",
+      "grade": "B",
+      "source": "PubMed search, pre-2020 date filter, 18 Dec 2026; twelve PMIDs enumerated in the explorer report (30801797, 6194174, 8113727, 1346273, 7678222, 6785349, 6128363, 8551350, 24328746, 1696932, 3257780, 1812083)."
+    },
+    {
+      "claim": "ILAS has no pre-2020 published record of making mouse monoclonal antibodies. PubMed searches restricted to the Institute of Laboratory Animal Science affiliation with SARS-CoV, MERS-CoV, monoclonal antibody or hybridoma, limited to pre-2020, return zero results. The group's one prior coronavirus-antibody paper, Chen Z et al., J Infect Dis 215:1807-1815 (2017), used MCA1, a fully human antibody isolated from a survivor and credited to the Institute of Pathogen Biology (Chen Z, Jin Q); ILAS supplied the marmoset model. Qi Jin and Lili Ren of the Institute of Pathogen Biology are co-authors of Bao et al.",
+      "grade": "B",
+      "source": "PubMed affiliation-restricted searches, 18 Dec 2026; Chen Z et al., doi 10.1093/infdis/jix209, PMC7107363, author affiliations."
+    },
+    {
+      "claim": "No patent or application from ILAS/CAMS or from Chuan Qin covering a SARS-CoV-2 spike monoclonal antibody was found. Chinese applications publish about 18 months after filing, so a February 2020 filing would have published by late 2021 and non-publication does not explain the absence; withdrawal before publication would. This is a constrained negative: Google Patents assignee and inventor search endpoints are robots-disallowed to the fetch tool, cnilas.org was unreachable, and CNIPA requires an authenticated session.",
+      "grade": "C",
+      "source": "Google Patents title and full-text searches, 18 Dec 2026. Search limits recorded in the explorer report."
+    },
+    {
+      "claim": "7D2 has no footprint outside the ILAS group. It appears in Bao et al. 2020 (Nature) and its preprint, Yu P et al., Animal Models Exp Med 3:93-97 (2020), the reinfection preprint bioRxiv 2020.03.13.990226, Deng W et al., Science 369:818-823 (2020), Deng W et al., Nat Commun 11:4400 (2020), and Bao L et al., J Infect Dis 223:1313-1321 (2021). In every one it is cited only as 'laboratory preparation', with no supplier, catalogue number, isotype or accession. No registry, vendor, culture-collection deposit, PDB or EMDB entry was found. Completeness caveat: Europe PMC full-text search was unreachable, so the list cannot be declared exhaustive.",
+      "grade": "B",
+      "source": "Per-paper methods read 18 Dec 2026; PMC and publisher pages enumerated in the explorer report. Corrects E12, which cited PMC7463263 and PMC7211485: both identifiers are wrong and belong to unrelated papers (a neutrophil-metastasis paper and a J R Soc Interface paper). The correct records are PMC7467924, PMC7402625, PMC7167234, PMC7928776."
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H01",
+      "label": "Late-December sequence, accelerated protocol",
+      "statement": "The immunogen was expressed from the genome that reached the Institute of Pathogen Biology on 27 December 2019, and the hybridoma was raised on an accelerated immunisation protocol, giving a screened supernatant usable for frozen-section immunofluorescence in the second half of January 2020.",
+      "implied_sequence_date": "2019-12-27 to 2019-12-29",
+      "anchors": {
+        "A1": {
+          "account": "A supernatant screened by about 20-24 January gives three to four days of expansion, one or two immunofluorescence runs on frozen sections, and five days of figure work and writing before the 2 February submission, with the preprint following on 7 February. No step is compressed below a published figure."
+        },
+        "A2": {
+          "account": "Accounted for and strengthened. The 7D2 data are present in bioRxiv v1, whose DOI stem dates submission to 7 February, so the anchor does not depend on Relman's footnote-2 assumption about the 2 February manuscript. The Nature receipt date is now grade A from the publisher PDF."
+        },
+        "A3": {
+          "account": "Accounted for without strain. 22 January constrains only the ELISA screening antigen, which is the one reagent the paper gives a catalogue number for, and screening fell in the second half of January. The immunogen is never catalogue-numbered and need not be the 22 January product. 40591-V08H is built on YP_009724390.1, which did not exist in 2019, so it cannot have been the immunogen in any case."
+        },
+        "A4": {
+          "account": "Rejected as a floor and replaced with the published range. Kilpatrick 1997 reaches isolated antibody-secreting lines within one month, with a day-0/2/4 variant fused on day 7; CSH RIMMS fuses on day 13; first screenable wells are day 7-8 post-fusion. 15 to 22 days is published, not invented. E08's 43 days is one schedule, recalled in 2026."
+        },
+        "A5": {
+          "account": "Consistent. A clone made for one paper under emergency conditions, validated only by an S1 ELISA in the journal's own antibody field, never isotyped, deposited or distributed, is what an in-house reagent looks like. It is also what a reagent whose provenance nobody wished to document looks like, so A5 does not discriminate between hypotheses."
+        }
+      },
+      "supporting_evidence": [
+        "E10",
+        "E11",
+        "E05",
+        "E04",
+        "E01",
+        "E02"
+      ],
+      "posits": [
+        "That an accelerated immunisation protocol was used, which contradicts the schedule Bao described by email in 2026 (E08)."
+      ],
+      "falsifier": {
+        "datum": "The IACUC approval number and date for the mouse immunisation that produced 7D2. The paper gives BLL20001 for the hACE2 challenge but no protocol at all for the immunisation. A Chinese institutional animal protocol carries an approval date and a stated procedure, including the immunisation schedule.",
+        "obtainable": "uncertain",
+        "if_found": "An approval date in December 2019 with a multi-site or repetitive schedule confirms this hypothesis outright. An approval date in January 2020 with a two-dose schedule refutes it and points to H03 or H04. An approval date before December 2019 points to H02.",
+        "if_absent": "The hypothesis stands on the documented 27-28 December sequence transfer and the published accelerated-protocol range, but remains untested."
+      },
+      "reasoning": "This is the hypothesis the evidence pack points to once A4 is treated as a schedule rather than a law. Three things converge on it. First, the Institute of Pathogen Biology had a near-complete genome on 27 December 2019 and submitted one to GenBank on 28 December (E10, E11), and two of its people, Lili Ren and Qi Jin, are co-authors of this paper (E05). The sequence needed for the antigen was inside the author group at a documented date. Second, the version of the paper that was actually submitted needed far less than Relman's chain assumes: bioRxiv v1 has no immunohistochemistry and no paraffin sections, only immunofluorescence on 10 micron frozen sections at 1:200. The FFPE IHC that would have required protocol optimisation first appears in v3, after 23 February. Third, the published floor for a screened supernatant is 15 to 22 days on accelerated protocols, not 42. Working back from the 2 February submission: five days for figures and writing, two for the immunofluorescence, four for clone expansion, gives a positive ELISA about 20-22 January; 20 days of accelerated immunisation puts day 0 at the very end of December; seven to ten days to express and purify an S1 construct puts the sequence in hand about 20-22 December at the earliest and 27-29 December comfortably. The 27 December transfer fits with about a week to spare. What this hypothesis costs is one posit, and it is a real one: it requires Bao's own 2026 account of the schedule to be wrong or to describe the lab's standard practice rather than what was done in January 2020. That is a single, named, falsifiable cost. What it buys is that it needs no undocumented sequence knowledge, no custom antigen with no paper trail, and no concealment beyond the GenBank withdrawal that is already in the record. It is the most parsimonious hypothesis that fits all five anchors.",
+      "self_score": {
+        "coverage": 5,
+        "support": 4,
+        "parsimony": 2,
+        "falsifiability": 3,
+        "survival": null
+      },
+      "prover": {
+        "survival": 5,
+        "attempted": "Looked for a documented accelerated immunisation protocol that would make this hypothesis's single posit evidenced rather than asserted, specifically in the pre-2020 Chinese coronavirus literature. Sought the immunisation IACUC protocol and the date of BLL20001.",
+        "result": "Survived on evidence found. The 22-30 day sequence-only route documented in Yu XF et al. 2005 (Immunol Lett 100:177-181, PMC7112869): anti-SARS-CoV spike S1 monoclonal from a 25-residue sequence as plasmid DNA, fusion on day 7, no purified protein at any point. The posit is now cited rather than assumed, and the resulting antibody profile in that paper, IgM, non-neutralising, linear epitope, good for Western blot and immunofluorescence, matches how 7D2 is used and would explain why it was never characterised or distributed. The hypothesis's own falsifier, the immunisation protocol, could not be obtained, so the route is available but not established. Note the honest consequence: the same route also reaches from the 5 January genome, so 27-29 December is the early end of a range, not a result."
+      },
+      "judge": {
+        "score": {
+          "coverage": 5,
+          "support": 5,
+          "parsimony": 2,
+          "falsifiability": 2,
+          "survival": null
+        },
+        "penalties": [],
+        "verdict": "Joint first on score, and the more completely evidenced of the two entries that tie. Five anchors accounted for with a source at each, one posit, and three grade-A findings of its own that matter: the version actually submitted has no paraffin immunohistochemistry at all, only immunofluorescence on frozen sections, so it needed far less than the chain assumes; the single catalogue number in the paper belongs to the screening antigen and appears only from v3; and that catalogued product is expressed from a RefSeq record that did not exist before mid-January 2020, so it cannot have been any 2019 immunogen. Its replacement of A4 cites four published accelerated protocols. It was written blind to a hypothesis in another file that reached the same window from a different literature, and they agree to within two days - that convergence, not either entry alone, is the competition's result. Its author then filed H09 against it, and the prover's own note is the correct caution: the same route reaches from the 5 January genome, so 27-29 December is the early end of a range."
+      }
+    },
+    {
+      "id": "H02",
+      "label": "Conventional schedule, sequence by early December",
+      "statement": "Bao's emailed schedule is accurate: two doses three weeks apart, spleen at day 28, screening to about day 43. The S1 sequence was therefore in hand in the last week of November or the first days of December 2019, three to four weeks before any documented Chinese genome.",
+      "implied_sequence_date": "2019-11-24 to 2019-12-04",
+      "anchors": {
+        "A1": {
+          "account": "A positive ELISA about 20-22 January, 43 days after a first immunisation on about 8-10 December, with the antigen in hand seven to ten days before that."
+        },
+        "A2": {
+          "account": "Accounted for, and on the same grade-A footing as H01 via the 7 February bioRxiv submission."
+        },
+        "A3": {
+          "account": "Accounted for as to the screening antigen only. The immunogen must then be a custom or in-house protein made from a pre-public sequence, for which no documentary trace exists.",
+          "special_pleading": true
+        },
+        "A4": {
+          "account": "Taken as given. This hypothesis is the one that needs A4 to be true, and A4 rests on E08, a 2026 email, corroborated by E09, a survey not inspected here."
+        },
+        "A5": {
+          "account": "Consistent, and on this reading the absence of characterisation, deposit and patent is motivated rather than incidental."
+        }
+      },
+      "supporting_evidence": [
+        "E08",
+        "E09"
+      ],
+      "posits": [
+        "Sequence knowledge in the author group three to four weeks before the earliest documented Chinese genome of 27 December 2019.",
+        "A custom or in-house S1 protein made from that sequence, with no catalogue number, invoice, construct record or publication.",
+        "Concealment spanning at least two institutions and surviving six years of inquiry."
+      ],
+      "falsifier": {
+        "datum": "The same immunisation IACUC protocol as H01, or a contemporaneous laboratory record, purchase order or construct deposit for an S1 protein dated before 11 January 2020.",
+        "obtainable": "uncertain",
+        "if_found": "A December 2019 purchase order or construct record for an S1 protein, or an immunisation protocol approved in November or early December 2019, confirms it. An approval date after 20 December refutes it.",
+        "if_absent": "It rests on E08 alone, a grade-C recollection, and cannot be separated from H01 by any evidence now in hand except E08 itself."
+      },
+      "reasoning": "This is Relman's hypothesis, and my own derivation on his premise puts it about a week earlier than he does. He works back from 2 February allowing three days for tissue analysis and writing, which gives 18 December for the first immunisation. That allowance is not credible: it leaves nothing for expanding the positive clone to a usable volume, nothing for an immunofluorescence optimisation round, and nothing for assembling figures and a manuscript with fifty authors. Allowing four days of expansion, two days of staining and five days of writing moves the first immunisation to 8-10 December and the sequence to late November or the first days of December. So on his own premise Relman is conservative, and I would state the implied date as 24 November to 4 December rather than 'the first week of December'. The difficulty is not the arithmetic, which is sound, but the premise. The entire 43-day figure comes from E08, an email written in 2026 about work done in 2020, and the paper itself gives no schedule at all: not the mouse strain, not the adjuvant, not the number of doses, not the myeloma line, not the number of clones screened. Nature's own Reporting Summary, where authors must state how each antibody was validated, says only that 7D2 was made in-house and points to an S1 ELISA figure. If the recollection is wrong in either direction the conclusion moves by weeks. The hypothesis also carries three posits where H01 carries one, and the third of them, a concealment across institutions with no named mechanism, is the kind the rubric scores at zero parsimony. I rank it below H01 not because the arithmetic fails but because it buys a four-week earlier date at the price of three unevidenced assumptions, when a one-assumption hypothesis already fits.",
+      "self_score": {
+        "coverage": 4,
+        "support": 1,
+        "parsimony": 0,
+        "falsifiability": 2,
+        "survival": null
+      },
+      "prover": {
+        "survival": 1,
+        "attempted": "Tested the load-bearing assumption, that Bao's emailed schedule is an accurate record of the run. Read the quoted email in full for any step carrying a date rather than an interval. Separately searched for routes faster than the schedule describes.",
+        "result": "Contrary evidence on both. Every step in the quoted email is an interval, never a date: two doses three weeks apart, spleen at seven days, screening at days 7-10, binding about five days after limiting dilution. Those are the round numbers of a protocol, and the rubric already penalises treating a 2026 email as a contemporaneous record. The 22-30 day sequence-only route documented in Yu XF et al. 2005 (Immunol Lett 100:177-181, PMC7112869): anti-SARS-CoV spike S1 monoclonal from a 25-residue sequence as plasmid DNA, fusion on day 7, no purified protein at any point. The hypothesis is not refuted, since the email may be accurate, but it carries the heaviest posit set in the archive, including concealment across two institutions, to reach a date that is no longer forced by the arithmetic that produced it."
+      },
+      "judge": {
+        "score": {
+          "coverage": 4,
+          "support": 1,
+          "parsimony": 0,
+          "falsifiability": 2,
+          "survival": null
+        },
+        "penalties": [],
+        "verdict": "Relman's own reading, derived independently and pushed about a week earlier, with the derivation shown and the slack he allows for clone expansion, staining and manuscript assembly corrected. The arithmetic is careful and the entry is candid that the premise, not the arithmetic, is the problem. Support 1: E08 is grade C, sits in the support list and carries the whole hypothesis, and E09's underlying 19-paper survey was never inspected by anyone in this competition. Coverage 4 on the declared special pleading at A3, a custom antigen from a pre-public sequence with no documentary trace. Parsimony 0 on its own third posit, a concealment across institutions with no named mechanism. It is the lowest-scoring of the three conventional-clock entries on support because it leans hardest on the email, and its own author ranks it below the accelerated reading for the same reason the rubric does."
+      }
+    },
+    {
+      "id": "H03",
+      "label": "Public sequence, in-house antigen, rapid run",
+      "statement": "The innocent baseline. The team worked from the sequence released publicly on 11 January 2020, expressed S1 in-house in about a week, and used an accelerated immunisation protocol. No pre-public knowledge is required.",
+      "implied_sequence_date": "2020-01-11",
+      "anchors": {
+        "A1": {
+          "account": "Fails by a margin. 11 January plus seven to ten days for expression gives an antigen about 18-21 January; the fastest published screened supernatant is 15 days after that, about 2-5 February, with nothing left for expansion, staining or writing before a 2 February submission or a 7 February preprint."
+        },
+        "A2": {
+          "account": "This is the anchor that kills it. Even taking 7 February rather than 2 February as the terminus, and the single fastest published protocol, the chain finishes after the paper was written."
+        },
+        "A3": {
+          "account": "Accounted for without strain: an in-house antigen about 18-21 January and the commercial product from 22 January for screening fit the sequence of reagents the paper describes."
+        },
+        "A4": {
+          "account": "Requires the fastest end of the published accelerated range, 15 days, at every step with no slack."
+        },
+        "A5": {
+          "account": "Consistent and expected: a reagent made in three weeks for one figure would not be characterised."
+        }
+      },
+      "supporting_evidence": [
+        "E13",
+        "E07"
+      ],
+      "posits": [
+        "An in-house S1 expression and purification completed in seven days.",
+        "The fastest published immunisation protocol executed with no failed fusion and no repeat screen."
+      ],
+      "falsifier": {
+        "datum": "Any contemporaneous record dating the first immunisation to on or after 11 January 2020: the immunisation IACUC protocol, a construct or transfection record, or the 2 February manuscript if Nature releases it (Relman's footnote 9 asks for exactly this).",
+        "obtainable": "uncertain",
+        "if_found": "A January immunisation date confirms it and dissolves the whole question. If instead the 2 February version lacks the 7D2 figures, that would also rescue it by moving the terminus to 7 February or later.",
+        "if_absent": "It stays dead on arithmetic, which is where I leave it: short by roughly two to nine days even on the most generous reading."
+      },
+      "reasoning": "I want to be explicit that this is the hypothesis which would exonerate, that I tried hard to make it work, and that it misses. It is the only reading on which nothing needs explaining, so it deserves the most generous arithmetic available, and it still finishes after the paper was written. Give it the public release on 11 January, an in-house transient transfection and nickel purification in seven days, the Kilpatrick day-0/2/4 variant with fusion on day 7, and first positive wells seven days post-fusion: antigen on 18 January, day 0 on 18 January, positive ELISA on 2 February. That is the submission date itself, with no clone expansion, no immunofluorescence and no manuscript. Against the 7 February bioRxiv submission it is short by about five days. The margin is small, which is why it cannot be dismissed with a wave, and it is real, which is why it fails. Two things could rescue it and neither is in evidence. One is that the sequence reached this group before 11 January without any wrongdoing, which collapses it into H01, since the 27 December transfer to a co-author institution is exactly that. The other is that the 7D2 figures were not in the submitted manuscript, which Relman's footnote 2 flags as an assumption and his footnote 9 asks Nature to settle; but bioRxiv v1 closes most of that gap, because the stem dates submission to 7 February and v1 contains 7D2. The honest statement is that the innocent baseline fails by days, not by months, and that the difference between it and H01 is not a difference of arithmetic but of whether the sequence arrived on 11 January or on 27 December. Added after the evidence pack moved to version 3: E17 shows I drew this hypothesis's line in the wrong place. The relevant innocent date is not the 11 January public release but the 5 January official genome, six days earlier, and that difference is exactly the margin by which this hypothesis fails. H09 supersedes it and should be read in its place; I am leaving this one in the archive because the record of where the line was first drawn is part of the finding.",
+      "self_score": {
+        "coverage": 2,
+        "support": 2,
+        "parsimony": 3,
+        "falsifiability": 3,
+        "survival": null
+      },
+      "prover": {
+        "survival": 5,
+        "attempted": "Checked whether the two posits are necessary, and whether the innocent baseline actually reaches 11 February. Re-derived the arithmetic against pack v3's new E17 baseline as well as the 11 January release.",
+        "result": "Survived, and its own heaviest posit turns out to be unnecessary. The 22-30 day sequence-only route documented in Yu XF et al. 2005 (Immunol Lett 100:177-181, PMC7112869): anti-SARS-CoV spike S1 monoclonal from a 25-residue sequence as plasmid DNA, fusion on day 7, no purified protein at any point. Because that route immunises with plasmid DNA, no in-house S1 expression and purification in seven days is required at all, which removes the first posit. From the 11 January release there are 31 days to publication and from the 5 January official genome 37, against a 22-30 day floor. This is the strongest-standing hypothesis in the archive on parsimony, and it is the one that would cost this project its story. I have entered the same reading as H04.1 in my own file. SEPARATING DOCUMENT, recorded per the data layer's note of 19 Dec: this hypothesis cannot be distinguished from the other no-early-access readings in the archive (prover H04.1, explorer-documentary H03 and H09, explorer-chinese H03) by any evidence now in hand. The document that separates them all is the immunisation approval record, giving route, antigen form and the dates of prime, boost and fusion. It is not in hand and is Chinese-language only. Their indistinguishability is a finding about the state of the evidence, not a failure to choose, and should be reported as one."
+      },
+      "judge": {
+        "score": {
+          "coverage": 3,
+          "support": 1,
+          "parsimony": 1,
+          "falsifiability": 2,
+          "survival": null
+        },
+        "penalties": [],
+        "verdict": "The exonerating baseline, given the most generous arithmetic available by an author visibly trying to make it work, who then reported that it misses by days rather than months. That margin is the most useful number in the archive, because it shows the question turns not on a conspiracy but on whether the sequence arrived on 11 January, on 5 January or on 27 December. Scored as written: coverage 3 because A1 and A2 are conceded rather than accounted for, support 1 because E07 is grade C and carries the screening step, parsimony 1 on two posits. Note what the record now shows against that score: the prover found it survives on evidence, because the documented route immunises with plasmid DNA and so removes its heaviest posit, the seven-day in-house expression. The author superseded it with H09 rather than defending it, which is the right handling, and its low score is the price of an entry written before the fast route was in the archive."
+      }
+    },
+    {
+      "id": "H04",
+      "label": "Catalogue antigen from 22 January",
+      "statement": "The immunogen was the Sino Biological catalogue product, available from 22 January 2020, as the paper's own attribution implies on its plain reading.",
+      "implied_sequence_date": "2020-01-10",
+      "anchors": {
+        "A1": {
+          "account": "Impossible. 22 January plus the fastest published 15 days gives 6 February, after the 2 February submission and one day before the bioRxiv submission, with nothing for expansion, staining or writing."
+        },
+        "A2": {
+          "account": "Decisively violated on either terminus."
+        },
+        "A3": {
+          "account": "This is the hypothesis that takes A3 most literally, and A3 is what destroys it."
+        },
+        "A4": {
+          "account": "Requires a figure below any published protocol, roughly 10 days, for which no source exists.",
+          "special_pleading": true
+        },
+        "A5": {
+          "account": "No bearing."
+        }
+      },
+      "supporting_evidence": [
+        "E07",
+        "E04"
+      ],
+      "posits": [
+        "A screened supernatant in about 10 days, below every published protocol."
+      ],
+      "falsifier": {
+        "datum": "The earliest datable listing or shipping record for the S1 subunit product specifically, as distinct from the first spike product of any kind, and any published protocol reaching a screened supernatant in under 14 days.",
+        "obtainable": "uncertain",
+        "if_found": "If the S1 subunit shipped materially before 22 January, or if a sub-14-day protocol exists, this revives. Otherwise it stays dead.",
+        "if_absent": "Dead on arithmetic."
+      },
+      "reasoning": "I include this because it is the plain reading of the methods and it has to be killed explicitly rather than passed over. The paper says mice were immunised with purified S1 protein from Sino Biological; the only catalogue number it gives, 40591-V08H, is for the ELISA antigen. If a reader takes the methods at face value and assumes one product served both roles, the immunogen dates from 22 January and the antibody cannot exist by 2 or 7 February on any published protocol. It is short by about three weeks against E08's schedule and by days against the fastest accelerated one. There is a second, independent reason it fails: the catalogued product is expressed from YP_009724390.1, the RefSeq protein of Wuhan-Hu-1, a database record that did not exist until mid-January 2020, so the catalogued construct could not have been the immunogen for any earlier immunisation either. The value of killing it cleanly is that it forces the real conclusion: the paper does not say where the immunogen came from. The one reagent it bothers to catalogue-number is the screening antigen, and that number was added during revision, after 23 February. Whatever the immunogen was, the published record does not identify it, and Relman's use of the 22 January date as a constraint on the immunisation rather than on the screening step reads more into the methods than the methods say.",
+      "self_score": {
+        "coverage": 1,
+        "support": 1,
+        "parsimony": 2,
+        "falsifiability": 2,
+        "survival": null
+      },
+      "prover": {
+        "survival": 1,
+        "attempted": "Ran the arithmetic on the plain reading against the fastest route documented anywhere, rather than against the conventional protocols the hypothesis itself says it falls below.",
+        "result": "Contrary, and close to decisive. Taking 22 January as the earliest the protein could be in hand and adding the fastest documented floor of 22 days, from Yu 2005's day-7 fusion plus Bao's own post-fusion intervals of 7-10 days to screening and about 5 more to detectable binding, reaches 13 February. The data were public on 11 February. The plain reading of the methods therefore misses by about two days even on the most generous assumptions available, which is within the noise of my own estimate and so not scored as falsified, but it is the only hypothesis in the archive that the arithmetic actively refuses rather than merely fails to require."
+      },
+      "judge": {
+        "score": {
+          "coverage": 2,
+          "support": 1,
+          "parsimony": 2,
+          "falsifiability": 2,
+          "survival": null
+        },
+        "penalties": [],
+        "verdict": "Correctly killed, and killing it explicitly is worth more than passing over it. It is the plain reading of the methods and it fails twice: on arithmetic, since a 22 January antigen plus the fastest documented floor reaches about 13 February against data public on 11 February, and on documents, since the catalogued product is built from the Wuhan-Hu-1 RefSeq protein, a record that did not exist in 2019. The second argument is the better one because it depends on no schedule at all. Its lasting contribution is the negative it forces: the paper does not say where the immunogen came from, and the only reagent it troubles to catalogue-number is the one used to screen. It is the one hypothesis here that the arithmetic actively refuses rather than merely fails to require."
+      }
+    },
+    {
+      "id": "H05",
+      "label": "Made at IPB, not ILAS",
+      "statement": "The hybridoma was raised not at the Institute of Laboratory Animal Science but at the Institute of Pathogen Biology, a co-author institution with prior coronavirus-antibody capability which held the sequence from 27 December 2019. The clock belongs to IPB, and 'laboratory preparation' conceals a handover rather than a date.",
+      "implied_sequence_date": "2019-12-27 to 2019-12-29",
+      "anchors": {
+        "A1": {
+          "account": "As H01, with the work starting at IPB in the last days of December and the reagent handed to ILAS in January for the staining."
+        },
+        "A2": {
+          "account": "As H01, secured by the 7 February bioRxiv submission."
+        },
+        "A3": {
+          "account": "As H01: 22 January constrains screening, not immunisation; the immunogen was expressed by IPB from the sequence it already held."
+        },
+        "A4": {
+          "account": "Either range works, because an earlier start at IPB accommodates even a conventional 43-day schedule: 28 December plus seven days for the protein plus 43 days gives a positive ELISA on about 16 February, which is still too late, so this hypothesis also needs an accelerated protocol.",
+          "special_pleading": false
+        },
+        "A5": {
+          "account": "Positively explained. An absence of isotype, deposit, patent and catalogue entry is what a reagent transferred informally between two institutes within one consortium looks like, and it explains why ILAS has no pre-2020 hybridoma record to support the claim that it made this one."
+        }
+      },
+      "supporting_evidence": [
+        "E05",
+        "E10",
+        "E11"
+      ],
+      "posits": [
+        "That the immunisation was performed at IPB rather than ILAS, which the methods do not say.",
+        "That an accelerated protocol was used, as in H01."
+      ],
+      "falsifier": {
+        "datum": "The author contributions statement of the Nature paper read against the immunisation IACUC protocol: which institution's animal facility approved the immunisation, and which author is credited with the antibody. Also any ILAS or IPB hybridoma facility record for January 2020.",
+        "obtainable": "uncertain",
+        "if_found": "An IPB animal protocol for the immunisation confirms it. An ILAS protocol, numbered in the BLL series, refutes it and returns the clock to H01 as stated.",
+        "if_absent": "It remains a refinement of H01 that cannot be separated from it by any evidence in hand, which I state here rather than leave for the judge to find."
+      },
+      "reasoning": "This started as a loose end and turned into the most interesting structural point I found. ILAS has no pre-2020 published record of making a mouse monoclonal antibody of any kind: affiliation-restricted searches for hybridoma or monoclonal antibody work from that institute before 2020 return nothing. Its one prior coronavirus-antibody paper, the 2017 MERS marmoset study, used MCA1, a fully human antibody isolated from a survivor and credited to the Institute of Pathogen Biology, with ILAS supplying the animal model. That is the division of labour this consortium had: IPB does antibodies, ILAS does animals. And IPB is precisely the institution that received the Vision Medicals genome on 27 December and submitted one to GenBank on 28 December, and two of its people are on this paper. So the simplest reading of 'laboratory preparation' may not be 'ILAS made it' but 'somebody in the consortium made it', and the somebody with both the capability and the sequence is IPB. I flag openly that this cannot be distinguished from H01 by anything I have: it changes who held the clock, not when it started, and the rubric penalises an undeclared indistinguishability, so I declare it. Its value is that it converts A5 from a neutral observation into positive support, and that it supplies a sharper falsifier than H01's, because the question 'whose animal facility approved the immunisation' has a documentary answer.",
+      "self_score": {
+        "coverage": 4,
+        "support": 3,
+        "parsimony": 1,
+        "falsifiability": 3,
+        "survival": null
+      },
+      "prover": {
+        "survival": 3,
+        "attempted": "Sought the Nature paper's author contributions statement and any ILAS or IPB hybridoma facility record for January 2020, and the immunisation approval that would name the facility.",
+        "result": "Not obtainable. The Nature page reachable here does not carry the contributions statement and the paper has no PubMed Central deposit. Untested either way. Flagging for the judge that this hypothesis and explorer-chinese H04 make overlapping claims about IPB's role and may not be separable by any evidence now available, which the rubric penalises where the author has not said so."
+      },
+      "judge": {
+        "score": {
+          "coverage": 5,
+          "support": 3,
+          "parsimony": 1,
+          "falsifiability": 2,
+          "survival": null
+        },
+        "penalties": [],
+        "verdict": "The best structural observation in the competition, with its weakness declared before the judge could find it. The division of labour is documented: this consortium's 2017 MERS antibody came from the Institute of Pathogen Biology while the animal institute supplied the model, and affiliation-restricted searches find no pre-2020 record of the animal institute making a mouse monoclonal of any kind. That converts A5 from a neutral observation into positive support and supplies a sharper falsifier than its sibling's, because whose animal facility approved the immunisation has a documentary answer. Support 3 rather than 5 because the grade-A items establish opportunity while the distinctive claim rests on grade-B negatives. No indistinguishability penalty: the author states plainly that it cannot be separated from the accelerated hypothesis by anything in hand, and the same candour is owed to the overlapping entry in the other explorer file."
+      }
+    },
+    {
+      "id": "H06",
+      "label": "Pre-existing clone re-screened",
+      "statement": "7D2 was not raised against SARS-CoV-2 at all. It came from an existing hybridoma panel raised against another coronavirus spike and was re-screened against SARS-CoV-2 S1 in January 2020, which is exactly what the methods say happened: positive clones were selected by ELISA using SARS-CoV-2 S1 protein.",
+      "implied_sequence_date": null,
+      "anchors": {
+        "A1": {
+          "account": "Fully accounted for with no clock at all. A re-screen of an existing panel against a new antigen takes two days, and the antigen for the screen could be the 22 January product."
+        },
+        "A2": {
+          "account": "No constraint. The chain is broken rather than moved."
+        },
+        "A3": {
+          "account": "Positively accommodated: the 22 January product is the screening antigen, which is the only role the methods give a catalogue number to."
+        },
+        "A4": {
+          "account": "Dissolved. A4 constrains de novo generation and this hypothesis posits no de novo generation."
+        },
+        "A5": {
+          "account": "Cuts against it. A pre-existing clone would have a prior publication, an isotype and a known epitope, and none exists. The absence of any pre-2020 7D2 in a coronavirus context is the strongest single argument against this hypothesis."
+        }
+      },
+      "supporting_evidence": [
+        "E04",
+        "E12"
+      ],
+      "posits": [
+        "An unpublished pre-2020 anti-coronavirus-spike hybridoma panel at ILAS or a partner, for which there is no record.",
+        "That a clone raised against another sarbecovirus S1 binds SARS-CoV-2 S1 well enough for 1:200 immunofluorescence, which is uncommon in S1 and would normally be reported as a finding in itself."
+      ],
+      "falsifier": {
+        "datum": "Whether 7D2 binds SARS-CoV-1 spike. No cross-reactivity data for 7D2 exists in any of the six papers that use it, in the Nature Reporting Summary, or in any structure or patent database. The test is to ask the authors, or to find the clone's isotype and sequence.",
+        "obtainable": "uncertain",
+        "if_found": "Strong SARS-CoV-1 S1 binding would make this live and would be the single most economical explanation of the whole anomaly. SARS-CoV-2-specific binding, or an epitope absent from SARS-CoV-1, kills it.",
+        "if_absent": "It stays open but unsupported, and I would not publish on it."
+      },
+      "reasoning": "This is the hypothesis that would make the entire question evaporate, so it earns a serious look. The methods are carefully compatible with it: they say mice were immunised with S1 protein and that positive clones were selected by ELISA using SARS-CoV-2 S1 protein, and both sentences are literally true of a lab that immunised against something else earlier and re-screened the panel in January. It would explain why no schedule is given, why no isotype is given, why the Reporting Summary validates the clone only by an S1 ELISA, and why the only catalogue number is on the screening antigen. Against it stands the search result that there is no pre-2020 7D2 in any coronavirus context anywhere: twelve pre-2020 7D2 clones exist in the literature and they are troponin, cytomegalovirus, rat CD53 and rabbit-mouse hybridoma lines. Against it also stands the immunology: S1 is the least conserved part of the spike between SARS-CoV-1 and SARS-CoV-2, cross-reactive S1 binders are the exception rather than the rule, and a lab that found one in January 2020 would have published that as a result. The decisive test is cheap and has never been done in public: does 7D2 stain SARS-CoV-1? Six years and six papers later, nobody has said. That silence is itself the most quotable fact in this whole exercise, and it is why I put A5's 'no cross-reactivity data' at the centre of the asks rather than treating it as a footnote.",
+      "self_score": {
+        "coverage": 4,
+        "support": 1,
+        "parsimony": 1,
+        "falsifiability": 2,
+        "survival": null
+      },
+      "prover": {
+        "survival": 1,
+        "attempted": "The same decisive sweep run for explorer-chinese H02: all six papers using 7D2, vendor catalogues, patent search results, pre-2020 SARS-CoV monoclonal literature, Nature Extended Data Fig. 5 and the Science supplementary methods.",
+        "result": "The falsifier does not exist to be found: no cross-reactivity or epitope data for 7D2 anywhere. Contrary evidence on the hypothesis's second posit, which it states honestly. Tian et al., 28 January 2020, found CR3022 bound SARS-CoV-2 RBD but m396 and CR3014 failed, concluding new antibodies were needed. Cross-reactivity in S1 is the exception, as this hypothesis says. No pre-2020 7D2 exists in any literature or catalogue, and no vendor has ever sold one, so the posited panel has no record of any kind."
+      },
+      "judge": {
+        "score": {
+          "coverage": 4,
+          "support": 1,
+          "parsimony": 1,
+          "falsifiability": 2,
+          "survival": null
+        },
+        "penalties": [],
+        "verdict": "The same recycled-clone reading as two other files, reached blind, and the only one of the three to state the immunological objection as well as the documentary one: S1 is the least conserved part of the spike between the two viruses, cross-reactive S1 binders are the exception, and a laboratory that found one in January 2020 would have published that as a result. Coverage 4 because A5 is conceded as cutting against it rather than accounted for, which is the honest entry. Support 1, unsupported by the author's own account. Its contribution is the pre-2020 search that closes off the easy version: twelve pre-2020 7D2 clones exist and they are troponin, cytomegalovirus and rat CD53. The falsifier it names, whether 7D2 binds SARS-CoV-1, is the cheapest decisive test in the problem and has never been run in public."
+      }
+    },
+    {
+      "id": "H07",
+      "label": "Immunogen was virus, not protein",
+      "statement": "Mice were immunised with inactivated virus or infected-cell lysate rather than with recombinant protein, with S1 used only to screen. The clock then starts at virus isolation in early January, not at any sequence date, and no sequence is needed at all.",
+      "implied_sequence_date": null,
+      "anchors": {
+        "A1": {
+          "account": "Still fails on timing. Virus isolation in the first days of January plus even the fastest accelerated protocol gives a screened supernatant in the last week of January at best, which is tight but possible; the hypothesis survives A1 better than H03 does."
+        },
+        "A2": {
+          "account": "Marginal. It reaches a 7 February terminus but strains against 2 February."
+        },
+        "A3": {
+          "account": "Accommodated: 22 January is the screening antigen and screening is late January."
+        },
+        "A4": {
+          "account": "Needs the accelerated range, as H01 does."
+        },
+        "A5": {
+          "account": "Neutral."
+        }
+      },
+      "supporting_evidence": [
+        "E06"
+      ],
+      "posits": [
+        "That the methods statement 'mice were immunised with purified S1 protein' is inaccurate as to the immunogen."
+      ],
+      "falsifier": {
+        "datum": "The immunisation protocol or any record of the immunogen, and the biosafety approval that immunising mice with live or inactivated SARS-CoV-2 in January 2020 would have required, which is a separate document from BLL20001.",
+        "obtainable": "uncertain",
+        "if_found": "A biosafety approval for virus immunisation confirms it; its absence alongside a protein immunisation record kills it.",
+        "if_absent": "It requires the published methods to be wrong on the one point they are explicit about, which is a high price for a hypothesis that still does not comfortably reach 2 February."
+      },
+      "reasoning": "Worth stating because it is the only route that removes the sequence from the chain entirely, and because an inactivated-virus immunogen was and is a normal way to raise antibodies against a new virus quickly. It fails for two reasons. The methods are explicit that the immunogen was purified S1 protein, in every version from v1 onward, and that is the one element of the antibody work the paper does state; discarding it is not a small move. And the timing is only marginally better than H03's, because the China CDC isolate itself dates from the first days of January, so the clock gains at most a week over the public sequence and still needs the accelerated range. I keep it in the archive because if the immunisation protocol ever surfaces and names an inactivated-virus immunogen, this becomes the answer and everything else in this file is wrong.",
+      "self_score": {
+        "coverage": 3,
+        "support": 1,
+        "parsimony": 2,
+        "falsifiability": 2,
+        "survival": null
+      },
+      "prover": {
+        "survival": 3,
+        "attempted": "Searched for the transfer date of strain HB-01 from Wenjie Tan at NIVDC to ILAS, for the date of ethics approval BLL20001, and for the separate biosafety approval that immunising mice with live or inactivated virus would have required.",
+        "result": "None obtainable. The paper cites BLL20001 without a date. Untested. I reached the same hypothesis independently and rate it the most promising unexplored lead in the problem, because an approval date is a datable object that does not depend on reconstructing any protocol. It is Chinese-language only, which is where the Monica lane would earn its keep."
+      },
+      "judge": {
+        "score": {
+          "coverage": 3,
+          "support": 2,
+          "parsimony": 2,
+          "falsifiability": 2,
+          "survival": null
+        },
+        "penalties": [],
+        "verdict": "The virus-immunogen route, reached independently in another file and scored the same way for the same reasons. Coverage 3: A1 is conceded to fail and A2 is marginal, which the entry says. Support 2: the isolate's presence in the authors' hands is availability, not evidence of what the mice were given. It is honest about the price, discarding the one statement the paper makes explicitly about the antibody, and about the gain, at most a week over the public sequence, because the isolate itself dates from the first days of January. Kept at this score because if an immunisation protocol ever names an inactivated-virus immunogen, it becomes the answer and most of the archive is wrong."
+      }
+    },
+    {
+      "id": "H08",
+      "label": "Hybridoma work outsourced to a CRO",
+      "statement": "The hybridoma was made under contract by a Beijing commercial antibody house, plausibly the same company that supplied the antigen, which runs its own hybridoma platform. The absence of any schedule, isotype or in-house capability at ILAS reflects a purchase rather than an experiment.",
+      "implied_sequence_date": "2019-12-27 to 2020-01-10",
+      "anchors": {
+        "A1": {
+          "account": "Makes the timing worse, not better. Advertised commercial turnarounds are 60 days at the fastest for positive clones and 8 weeks for the quickest accelerated package, all longer than any January start allows.",
+          "special_pleading": false
+        },
+        "A2": {
+          "account": "Violated unless the contract began in December."
+        },
+        "A3": {
+          "account": "Positively accommodated, and sharpened: if the antigen supplier also made the antibody, then the supplier's own clock, which it publicly dates from 10 January, becomes the binding constraint and the question moves to the supplier."
+        },
+        "A4": {
+          "account": "Accounted for by commercial schedules rather than academic ones, which are longer."
+        },
+        "A5": {
+          "account": "Positively explained: a contracted clone with no publication rights and no deposit would have exactly this footprint, and would explain why ILAS claims a capability it has no prior record of."
+        }
+      },
+      "supporting_evidence": [
+        "E07",
+        "E04"
+      ],
+      "posits": [
+        "A commercial contract for which no acknowledgement, funding line or invoice appears in the paper.",
+        "That the contract began in December 2019, since no January start reaches the deadline."
+      ],
+      "falsifier": {
+        "datum": "The Nature paper's acknowledgements and funding statement read for any commercial antibody service, and the supplier's own records or statements about hybridoma contracts in late 2019 and January 2020. Sino Biological publicly dates its own SARS-CoV-2 work from 10 January.",
+        "obtainable": "uncertain",
+        "if_found": "A December 2019 contract would be the single most damaging document in the whole question, because a commercial counterparty keeps records a state institute need not disclose. No contract, and this collapses into H01 or H05.",
+        "if_absent": "Unsupported; it is included because it names a document class nobody has asked for."
+      },
+      "reasoning": "I reached this from a negative rather than a positive: the explorer work found no pre-2020 evidence that ILAS could make a mouse monoclonal antibody at all, which makes the claim that it made one in a few weeks during a national emergency worth examining rather than accepting. Beijing has the relevant capability commercially, and the company named as the antigen supplier operates a hybridoma platform of its own. The reason I score it low is that it makes the arithmetic harder, not easier: every advertised commercial turnaround I found is 8 to 13 weeks, longer than the academic accelerated protocols, so a contracted route pushes the start date earlier still, into December at best. Its real value is forensic rather than explanatory. A state institute's internal records are not obtainable; a commercial supplier's are a different matter, and so is the acknowledgements line of a Nature paper, which is where paid services are supposed to be declared and where, in this paper, no antibody service appears. That is a document nobody in this debate has gone looking for, which is why it belongs in the archive even at a low score.",
+      "self_score": {
+        "coverage": 3,
+        "support": 1,
+        "parsimony": 1,
+        "falsifiability": 2,
+        "survival": null
+      },
+      "prover": {
+        "survival": 1,
+        "attempted": "Tested the hypothesis's own stated necessity, that the contract must have begun in December 2019 because no January start reaches the deadline. Also checked whether ILAS lacks in-house hybridoma capability, as the hypothesis infers from the absence of a schedule.",
+        "result": "Contrary on both. The 22-30 day sequence-only route documented in Yu XF et al. 2005 (Immunol Lett 100:177-181, PMC7112869): anti-SARS-CoV spike S1 monoclonal from a 25-residue sequence as plasmid DNA, fusion on day 7, no purified protein at any point. A January start does reach the deadline, so the December requirement that the hypothesis rests on is removed and with it the reason to prefer an outsourced contract over an in-house run. And the inference from silence is weak: the methods describe splenocyte-myeloma fusion and ELISA screening in the first person, which is a description of in-house work, not of a purchase. The acknowledgements could not be retrieved, so the commercial-contract limb is untested, but the dating limb that motivated it has gone."
+      },
+      "judge": {
+        "score": {
+          "coverage": 3,
+          "support": 1,
+          "parsimony": 1,
+          "falsifiability": 3,
+          "survival": null
+        },
+        "penalties": [
+          {
+            "code": "P-unsourced-anchor",
+            "points": -2,
+            "note": "A1 and A4 are accounted for by commercial hybridoma turnarounds of 8 to 13 weeks with no source given in this file. Another archive sources the same figures (Thermo Fisher day 94, GenScript 17 weeks, Creative Biolabs 3-6 months), so this is a citation failure, not a factual one."
+          }
+        ],
+        "verdict": "The only hypothesis in the archive that makes the timing worse for its own side, which counts in its author's favour, and the only one naming a document anyone could read this afternoon: the acknowledgements and funding lines of the Nature paper, where a paid antibody service would have to be declared and where none appears. That earns the archive's only falsifiability 3 on an obtainable document. Against it, the commercial turnaround figures its A1 and A4 accounts rest on carry no source in the file, which is a rubric penalty even though another file independently corroborates them, and the prover removed the December requirement that motivated the whole hypothesis. Forensic rather than explanatory, and worth keeping at a low score for that reason: a commercial counterparty keeps records a state institute need not disclose."
+      }
+    },
+    {
+      "id": "H09",
+      "label": "Official-channel sequence, early January",
+      "statement": "The consortium used the genome that existed officially but not publicly between 5 and 11 January 2020, with an accelerated immunisation protocol. Nothing in the official Chinese timeline is false; the only thing unstated is that the sequence was worked on inside the state apparatus before release.",
+      "implied_sequence_date": "2020-01-03 to 2020-01-05",
+      "anchors": {
+        "A1": {
+          "account": "Fits at the fast end and only there. Sequence 3-5 January, in-house antigen in seven to ten days, a 15-to-19-day accelerated run, three to four days of clone expansion, one immunofluorescence run and three to five days of writing reaches 1-7 February. It clears the 7 February bioRxiv submission with a few days to spare and grazes the 2 February Nature receipt."
+        },
+        "A2": {
+          "account": "Clears the 7 February anchor, which is the grade-A one. Against 2 February it works only in the fastest corner of every range at once, which I count as strained rather than impossible."
+        },
+        "A3": {
+          "account": "Accounted for cleanly. The catalogue product from 22 January is the ELISA screening antigen, the one reagent the paper gives a number for, and screening falls in the last week of January. The immunogen was expressed in-house from the official sequence."
+        },
+        "A4": {
+          "account": "Requires the accelerated range, 15 to 22 days, at its faster end. Named protocols, not special pleading, but with no slack anywhere."
+        },
+        "A5": {
+          "account": "Consistent and unremarkable: a reagent made in four weeks for one figure would not be isotyped, deposited or characterised."
+        }
+      },
+      "supporting_evidence": [
+        "E17",
+        "E06",
+        "E13"
+      ],
+      "posits": [
+        "That the sequence moved from the National Health Commission or China CDC to this consortium before the 11 January public release, which is undocumented but requires no concealment beyond the six-day delay already in the official record.",
+        "That an accelerated immunisation protocol was used, as H01 also requires."
+      ],
+      "falsifier": {
+        "datum": "The immunisation IACUC protocol date, as for H01 and H02. A date between 3 and 12 January 2020 confirms this and refutes both H01 and H02. Separately, any record of when the WH-Human 1 or China CDC sequence was circulated inside the National Health Commission system.",
+        "obtainable": "uncertain",
+        "if_found": "An early-January immunisation date makes this the answer and makes the whole affair a six-day disclosure gap rather than a December secret. A late-December date refutes it in favour of H01.",
+        "if_absent": "It stands level with H01 and cannot be separated from it by arithmetic alone, which is the honest state of the question."
+      },
+      "supersedes": [
+        "H03"
+      ],
+      "reasoning": "This hypothesis did not exist in my first pass and it damages my own H01, which is why it belongs here. E17 puts a complete genome, WH-Human 1, in Zhang Yongzhen's hands on 5 January and reported to the National Health Commission the same day, six days before the public release on 11 January. China CDC, whose Wenjie Tan supplied the challenge virus for this very paper, states it sequenced by 3 January. So there is a six-day window in which a complete sequence existed inside the state apparatus that includes two of this paper's four author institutions, and was not public. I had collapsed that window into the 11 January public date in H03, and that was wrong. It matters because H03 misses the deadline by about five days and H09 clears it. The entire question, on the accelerated reading, turns on whether the antigen was designed from material of 27-28 December or of 3-5 January, and the difference between those two is the difference between a concealed December discovery and an ordinary bureaucratic lag of six days. Arithmetic cannot separate them: both fit. What separates them is a single document, the immunisation protocol, which is why I rank the falsifier above the reasoning in all three of H01, H02 and H09. I also want to be plain about the cost to my own earlier position: H01 is supported by grade-A evidence that the sequence reached a co-author institute on 27 December, but H09 needs no concealment at all and fits the grade-A 7 February anchor. On parsimony H09 wins. On positive support H01 wins. I am not going to resolve that by argument, and the judge should not either.",
+      "self_score": {
+        "coverage": 4,
+        "support": 3,
+        "parsimony": 3,
+        "falsifiability": 3,
+        "survival": null
+      },
+      "prover": {
+        "attempted": "Checked whether the accelerated-protocol posit is evidenced, and re-derived the arithmetic from the 3-5 January window against pack v3's E17. Sought any record of internal circulation of the sequence before 11 January, and the immunisation approval date that this hypothesis shares as a falsifier with H01 and H02.",
+        "result": "Survived on evidence found, on the limb that can be tested. The accelerated protocol is documented: Yu XF et al. 2005 (Immunol Lett 100:177-181, PMC7112869) raised an anti-SARS-CoV spike S1 monoclonal from a 25-residue sequence as plasmid DNA, fusing on day 7, with no purified protein at any point, giving a 22-30 day floor. From 3-5 January there are 37-39 days to publication, which is comfortable rather than tight. The internal-circulation limb could not be tested; no such record is reachable. This is the best-posed hypothesis in the archive on the dimension the rubric scores hardest, because it is the only one that names a falsifier whose outcomes it distinguishes in advance for three hypotheses at once. It is also, with explorer-documentary H03 and my own H04.1, one of three readings that need no early access worth the name, and the three are not separable by any evidence now available. SEPARATING DOCUMENT, recorded per the data layer's note of 19 Dec: this hypothesis cannot be distinguished from the other no-early-access readings in the archive (prover H04.1, explorer-documentary H03 and H09, explorer-chinese H03) by any evidence now in hand. The document that separates them all is the immunisation approval record, giving route, antigen form and the dates of prime, boost and fusion. It is not in hand and is Chinese-language only. Their indistinguishability is a finding about the state of the evidence, not a failure to choose, and should be reported as one.",
+        "survival": 5
+      },
+      "judge": {
+        "score": {
+          "coverage": 4,
+          "support": 4,
+          "parsimony": 1,
+          "falsifiability": 2,
+          "survival": null
+        },
+        "penalties": [],
+        "verdict": "The entry that reframes the question, filed by an author against their own earlier hypothesis, and the archive is better for it. It identifies a six-day window, 5 to 11 January, in which a complete genome existed inside the state apparatus that includes two of this paper's four author institutions, including the China CDC author who supplied the challenge virus, and was not public. On the accelerated reading that window is sufficient, and the whole affair becomes a disclosure lag rather than a December secret. Coverage 4: A2 is declared strained, not accounted for. Parsimony is 1 rather than the author's self-scored 3, and this is the one place I score against the author's instinct: the 27 December transfer its rival needs is documented at grade A, while the internal circulation this hypothesis needs is not documented at all, so it carries two posits where its rival carries one. Falsifiability 2 on the literal ladder, though its falsifier is the best-posed in the archive: one document whose outcomes it distinguishes in advance for three hypotheses at once."
+      }
+    }
+  ]
+}

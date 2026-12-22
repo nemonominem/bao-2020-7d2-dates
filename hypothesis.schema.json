@@ -1,0 +1,156 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "7D2 dating hypothesis archive",
+  "description": "One file per contributing thread, at hypotheses/<slug>.json. The judge reads these with the author field withheld. Nothing is ever deleted from the archive; a rejected hypothesis stays with its score, because the record of what was tried is the point.",
+  "type": "object",
+  "required": ["author", "written", "lane", "hypotheses"],
+  "additionalProperties": false,
+  "properties": {
+    "author": {
+      "type": "string",
+      "description": "Thread title. Withheld from the judge."
+    },
+    "written": { "type": "string", "description": "ISO date." },
+    "lane": {
+      "type": "string",
+      "enum": ["explorer", "prover", "judge"],
+      "description": "explorer: derived its own set, blind to other threads. prover: attacks the union. judge: scores."
+    },
+    "sources_added": {
+      "type": "array",
+      "description": "Evidence this thread found that is not in evidence.json. The data layer owner folds accepted items into the next pack version.",
+      "items": {
+        "type": "object",
+        "required": ["claim", "grade", "source"],
+        "properties": {
+          "claim": { "type": "string" },
+          "date": { "type": "string" },
+          "grade": { "type": "string", "enum": ["A", "B", "C"] },
+          "source": { "type": "string", "description": "Citation precise enough that a reader can get to the same document. A URL alone is not enough if the page is long." }
+        }
+      }
+    },
+    "hypotheses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "statement", "anchors", "falsifier", "reasoning"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^H[0-9]{2}(\\.[0-9]+)?$",
+            "description": "H01, H02 … Unique within the file; the judge namespaces by file. A refinement of H04 is H04.1."
+          },
+          "label": { "type": "string", "description": "Six words or fewer. Appears on the dashboard." },
+          "statement": {
+            "type": "string",
+            "description": "What is being claimed, in one or two sentences, stated so that it could be wrong. 'Something is off about the timeline' is not a hypothesis."
+          },
+          "implied_sequence_date": {
+            "type": "string",
+            "description": "The date, or date range, by which this hypothesis requires the S1 sequence to have been in hand. The single number the whole exercise turns on. Null if the hypothesis breaks the chain rather than moving the date."
+          },
+          "anchors": {
+            "type": "object",
+            "description": "How the hypothesis accounts for each of the five rubric anchors. Required for all five; use 'unexplained' honestly rather than inventing a step.",
+            "required": ["A1", "A2", "A3", "A4", "A5"],
+            "additionalProperties": false,
+            "properties": {
+              "A1": { "$ref": "#/definitions/anchorAccount" },
+              "A2": { "$ref": "#/definitions/anchorAccount" },
+              "A3": { "$ref": "#/definitions/anchorAccount" },
+              "A4": { "$ref": "#/definitions/anchorAccount" },
+              "A5": { "$ref": "#/definitions/anchorAccount" }
+            }
+          },
+          "supporting_evidence": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Evidence ids (E01 …) or sources_added claims that positively support this, not merely fail to contradict it."
+          },
+          "posits": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Each additional actor, event or concealment this hypothesis must assume beyond the evidence. One per entry. Drives the parsimony score, so understating it is self-defeating once the prover reads it."
+          },
+          "falsifier": {
+            "type": "object",
+            "required": ["datum", "if_found", "if_absent"],
+            "additionalProperties": false,
+            "properties": {
+              "datum": { "type": "string", "description": "The specific document or measurement that would settle it." },
+              "obtainable": { "type": "string", "enum": ["yes", "uncertain", "no"] },
+              "if_found": { "type": "string", "description": "Which way the hypothesis falls." },
+              "if_absent": { "type": "string" }
+            }
+          },
+          "supersedes": { "type": "array", "items": { "type": "string" } },
+          "reasoning": { "type": "string", "description": "The argument. Prose. The only free-text field that is read closely." },
+          "self_score": {
+            "$ref": "#/definitions/score",
+            "description": "Optional. The judge rescores from scratch; a self-score that diverges sharply is itself informative."
+          },
+          "prover": {
+            "type": "object",
+            "description": "Written by the prover thread only.",
+            "additionalProperties": false,
+            "properties": {
+              "attempted": { "type": "string", "description": "What was actually looked for and where." },
+              "result": { "type": "string" },
+              "survival": { "type": "integer", "minimum": 0, "maximum": 5 }
+            }
+          },
+          "judge": {
+            "type": "object",
+            "description": "Written by the judge thread only.",
+            "additionalProperties": false,
+            "properties": {
+              "score": { "$ref": "#/definitions/score" },
+              "penalties": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["code", "points"],
+                  "properties": {
+                    "code": { "type": "string", "description": "Rubric penalty code, e.g. P-A2-assumption." },
+                    "points": { "type": "integer" },
+                    "note": { "type": "string" }
+                  }
+                }
+              },
+              "rank": { "type": "integer" },
+              "verdict": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "anchorAccount": {
+      "type": "object",
+      "required": ["account"],
+      "additionalProperties": false,
+      "properties": {
+        "account": { "type": "string", "description": "How this anchor is accounted for, or the word 'unexplained'." },
+        "special_pleading": {
+          "type": "boolean",
+          "description": "Set true where the account requires a step invented to absorb this anchor and not evidenced elsewhere. Declaring it costs a coverage point; hiding it costs more when the judge finds it."
+        }
+      }
+    },
+    "score": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "coverage": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "support": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "parsimony": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "falsifiability": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "survival": { "type": ["integer", "null"], "minimum": 0, "maximum": 5 }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "_source": "Notes written against filed archive entries, never into them. The archive rule is that nothing in it is changed or removed, the readings that failed included: a filed entry is a record of what was argued. Where an entry states something since shown to be wrong, the note carries what is now known.",
+  "_shape": "hypothesis key -> list of notes. Each note names the entry's own words it bears on.",
+  "notes": {
+    "explorer-documentary/H01": [
+      {
+        "on": "the GenBank withdrawal",
+        "says": "No record says the submission was withdrawn. The House Energy and Commerce Committee's release gives no date for the removal and does not state the outcome: NIH staff contacted Lili Ren on 31 December 2019 to say the sequence would be deleted if the missing technical information was not supplied.",
+        "src": "E11"
+      }
+    ],
+    "explorer-chinese/H04": [
+      {
+        "on": "withdrew on 16 January 2020",
+        "says": "No record says the submission was withdrawn. The House Energy and Commerce Committee's release gives no date for the removal and does not state the outcome: NIH staff contacted Lili Ren on 31 December 2019 to say the sequence would be deleted if the missing technical information was not supplied. 16 January comes from reporting, not from a primary record, and is not asserted here.",
+        "src": "E11"
+      }
+    ],
+    "prover/H01": [
+      {
+        "on": "filed, and withdrew, a GenBank submission",
+        "says": "No record says the submission was withdrawn. The House Energy and Commerce Committee's release gives no date for the removal and does not state the outcome: NIH staff contacted Lili Ren on 31 December 2019 to say the sequence would be deleted if the missing technical information was not supplied.",
+        "src": "E11"
+      }
+    ]
+  }
+}

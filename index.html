@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A paper and its own dates (Bao et al. 2020)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --band:#0b1f4b; --bg:#ffffff; --panel:#f5f7fb; --panel-2:#eef1f8;
+  --ink:#0e1733; --mute:#525d78; --rule:#dce1ec; --acc:#d81b60; --on:#ffffff;
+  --g-a:#166c44; --g-b:#2358b0; --g-c:#945b00;
+  --ok:#166c44; --warn:#945b00; --bad:#b0185a;
+  --ok-bg:color-mix(in srgb,var(--ok) 10%,transparent);
+  --warn-bg:color-mix(in srgb,var(--warn) 10%,transparent);
+  --bad-bg:color-mix(in srgb,var(--bad) 10%,transparent);
+  --lane-explorer:#1f5fbf; --lane-prover:#b0185a; --lane-judge:#7036b0;
+  --display:"Red Hat Display",system-ui,-apple-system,sans-serif;
+  --body:"Red Hat Text",system-ui,-apple-system,sans-serif;
+  --mono:"Red Hat Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --band:#070f26; --bg:#0d152c; --panel:#131e3b; --panel-2:#192649;
+    --ink:#e9edf7; --mute:#9aa6c5; --rule:#27345b; --acc:#ff4d8d;
+    --g-a:#4cc38a; --g-b:#7fa8f0; --g-c:#e6a945;
+    --ok:#4cc38a; --warn:#e6a945; --bad:#ff6ea3;
+    --lane-explorer:#8ab4ff; --lane-prover:#ff8fbe; --lane-judge:#c9a0ff;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+header{background:var(--band);color:var(--on);padding:20px 20px 18px}
+header .in{max-width:1040px;margin:0 auto}
+header .kicker{font:600 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:#f5d76e;margin:0 0 8px}
+h1{font:800 28px/1.12 var(--display);letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;font-size:14px;opacity:.88;max-width:78ch}
+header .meta{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.18);font-size:12.5px;opacity:.8;display:flex;flex-wrap:wrap;gap:6px 18px}
+header a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+
+main{max-width:1040px;margin:0 auto;padding:18px 20px 44px;display:flex;flex-direction:column;gap:18px}
+h2{font:700 19px/1.25 var(--display);letter-spacing:-.01em;margin:0 0 8px}
+h3{font:600 14.5px/1.3 var(--display);margin:14px 0 6px;color:var(--ink)}
+p{margin:0 0 10px}
+p:last-child{margin-bottom:0}
+a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+code{font:12.5px var(--mono)}
+
+/* Tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:2px solid var(--rule)}
+.tabs button{
+  font:600 14.5px var(--display);color:var(--mute);background:var(--panel);
+  border:1px solid var(--rule);border-bottom:0;border-radius:7px 7px 0 0;
+  border-top:3px solid transparent;padding:8px 15px 9px;margin-bottom:-2px;cursor:pointer
+}
+.tabs button:hover{color:var(--ink);background:var(--bg)}
+.tabs button[aria-selected="true"]{
+  color:var(--ink);background:var(--bg);border-top-color:var(--acc);
+  box-shadow:0 2px 0 0 var(--bg);padding-bottom:11px
+}
+[role="tabpanel"]{display:flex;flex-direction:column;gap:18px}
+[role="tabpanel"][hidden]{display:none}
+
+/* Cards & callouts */
+.card{border:1px solid var(--rule);border-radius:8px;background:var(--panel);padding:16px 18px}
+.verdict{border-left:5px solid var(--acc);background:var(--panel)}
+.verdict .big{font:700 18px/1.35 var(--display);margin:0 0 8px}
+.verdict p{line-height:1.55;margin:0 0 10px}
+.note{border:1px solid var(--rule);border-left:4px solid var(--warn);border-radius:6px;background:var(--warn-bg);padding:10px 13px;font-size:13.5px}
+.note.ok{border-left-color:var(--ok);background:var(--ok-bg)}
+.note.bad{border-left-color:var(--bad);background:var(--bad-bg)}
+.muted{color:var(--mute)}
+.small{font-size:13px}
+
+/* Pills & badges */
+.pill{
+  display:inline-flex;align-items:center;gap:5px;border:1.25px solid currentColor;
+  border-radius:999px;padding:1px 8px;font:700 11px/1.55 var(--body);
+  text-transform:uppercase;letter-spacing:.04em;white-space:nowrap
+}
+.c-ok{color:var(--ok)}.c-warn{color:var(--warn)}.c-bad{color:var(--bad)}.c-mute{color:var(--mute)}
+.grade{font:700 11px/1.5 var(--mono);border:1.25px solid currentColor;border-radius:4px;padding:0 5px;white-space:nowrap}
+.grade-A{color:var(--g-a)}.grade-B{color:var(--g-b)}.grade-C{color:var(--g-c)}
+sup.ref{position:relative;top:-0.35em;font:600 10px/0 var(--mono);margin-left:1px}
+sup.ref a{text-decoration:none;color:var(--acc)}
+sup.ref a:hover{text-decoration:underline}
+
+/* Segmented controls */
+.ctrl-grid{display:flex;flex-direction:column;gap:10px;margin:10px 0 12px}
+.ctrl-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.ctrl-lbl{font:600 12.5px var(--display);color:var(--mute);min-width:110px;text-transform:uppercase;letter-spacing:.04em}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--rule);
+  border-radius:6px;background:var(--bg);font-size:13.5px;cursor:pointer;user-select:none
+}
+.seg label:has(input:checked){border-color:var(--acc);background:var(--acc);color:#fff;font-weight:700}
+.seg input{
+  appearance:none;-webkit-appearance:none;width:14px;height:14px;margin:0;flex:0 0 auto;
+  border:2px solid var(--mute);border-radius:50%;background:transparent
+}
+.seg label:has(input:checked) input{border-color:#fff;background:#fff;box-shadow:inset 0 0 0 3px var(--acc)}
+
+/* KPI strip */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}
+.kpi{border:1px solid var(--rule);border-left:3.5px solid var(--acc);border-radius:6px;background:var(--bg);padding:9px 12px}
+.kpi.bad{border-left-color:var(--bad)}
+.kpi .d{font:600 12px var(--mono);color:var(--mute)}
+.kpi .v{font:800 22px/1.2 var(--display);margin:2px 0;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:12px;color:var(--mute);line-height:1.35}
+
+/* Sliders */
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 18px;padding:12px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);margin:10px 0}
+.sliders label{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.sliders .hd{display:flex;justify-content:space-between;align-items:baseline}
+.sliders b{font:700 14px var(--mono)}
+.sliders input[type=range]{width:100%;accent-color:var(--acc)}
+.sliders span.hint{font-size:11.5px;color:var(--mute)}
+
+/* SVG wrapper */
+.svg-box{border:1px solid var(--rule);border-radius:8px;background:var(--bg);padding:8px;overflow-x:auto}
+.svg-box svg{display:block;width:100%;height:auto;min-width:600px}
+.svg-box.paper{background:#fff;color:#1a1a1a;padding:16px 18px 12px;font-family:-apple-system,Helvetica,Arial,Inter,sans-serif}
+.svg-box.paper svg{min-width:720px}
+.fig-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0 0;font-size:10.5px;line-height:1.45;color:#5f5f5f}
+.fig-legend i{display:inline-block;width:18px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+/* Who held a sequence */
+#who-held .leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;font-size:12.5px;color:var(--mute)}
+#who-held .tg{display:inline-block;font:700 10px/1.5 var(--display);letter-spacing:.04em;text-transform:uppercase;padding:0 5px;border-radius:3px;margin-right:6px;vertical-align:1px;border:1px solid currentColor}
+#who-held .t-del{background:var(--bad);border-color:var(--bad);color:#fff}
+#who-held .t-cn{color:var(--bad)}
+#who-held .t-off{color:var(--warn)}
+#who-held .t-out{color:var(--g-b)}
+#who-held dl{display:grid;grid-template-columns:8.6rem 1fr;gap:8px 14px;margin:0}
+#who-held dt{font-weight:700}
+#who-held dd{margin:0}
+#who-held .hold-note{margin:12px 0 0;color:var(--mute);font-size:13px}
+
+/* Tables */
+.table-wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:8px;background:var(--bg)}
+#choices table{width:max-content;min-width:100%}
+#choices td:first-child,#choices th:first-child{min-width:25rem;width:25rem}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:8px 11px;vertical-align:top;border-bottom:1px solid var(--rule)}
+tr:last-child td{border-bottom:0}
+th{font:700 11.5px var(--body);text-transform:uppercase;letter-spacing:.04em;color:var(--mute);background:var(--panel-2);white-space:nowrap}
+td.nowrap,th.nowrap{white-space:nowrap}
+tr.hit{outline:2px solid var(--acc);outline-offset:-2px;background:color-mix(in srgb,var(--acc) 7%,transparent)}
+
+/* Details */
+.frame,details{border:1px solid var(--rule);border-radius:6px;background:var(--bg);padding:8px 12px}
+.frame{padding-bottom:12px;margin-top:12px}
+.frame h3{margin:0;font:600 14px/1.3 var(--display)}
+button.reset{font:600 12.5px var(--display);color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:4px 10px;cursor:pointer}
+button.reset:hover{border-color:var(--acc)}
+details[open]{padding-bottom:12px}
+summary{cursor:pointer;font:600 13.5px var(--display);color:var(--ink)}
+details[open] > summary{margin-bottom:8px}
+
+/* Hypothesis cards */
+.hyp{border:1px solid var(--rule);border-left:4px solid var(--lc,var(--mute));border-radius:7px;background:var(--panel);padding:12px 15px;display:flex;flex-direction:column;gap:8px}
+.hyp.sup{opacity:.66}
+.hyp .top{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+.hyp .rank{font:800 19px/1 var(--display);color:var(--acc);font-variant-numeric:tabular-nums}
+.hyp .title{font:700 15.5px/1.25 var(--display)}
+.lane-tag{font:700 10.5px/1.5 var(--mono);text-transform:uppercase;color:var(--lc);border:1px solid var(--lc);border-radius:4px;padding:0 5px}
+dl.kv{display:grid;grid-template-columns:135px 1fr;gap:4px 12px;margin:0;font-size:13.5px}
+dl.kv dt{color:var(--mute);font-weight:500}
+dl.kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.bars{display:grid;grid-template-columns:92px 1fr 38px;gap:3px 8px;align-items:center;font-size:12px;max-width:420px}
+.bar{height:8px;border-radius:999px;background:color-mix(in srgb,var(--mute) 22%,transparent);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:999px}
+.bar-n{font:11px var(--mono);color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+
+/* Filter bar */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.search{font:14px var(--body);padding:6px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);min-width:220px}
+
+ul.clean{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+footer{max-width:1040px;margin:0 auto;padding:0 20px 28px;font-size:12.5px;color:var(--mute)}
+footer div{border-top:1px solid var(--rule);padding-top:12px}
+@media (max-width:620px){
+  dl.kv{grid-template-columns:1fr}
+  #who-held dl{grid-template-columns:1fr;gap:2px 0}
+  #who-held dt{margin-top:10px}
+  .ctrl-lbl{min-width:0;width:100%}
+  .kpi .v{font-size:19px}
+}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>A paper and its own dates (Bao et al. 2020)</h1>
+  <p>On 18 December 2026 David Relman argued in the <a href="https://thebulletin.org/2026/12/overlooked-clues-in-a-2020-chinese-study-suggest-the-covid-virus-was-discovered-earlier-than-said/" target="_blank" rel="noopener noreferrer">Bulletin of the Atomic Scientists</a> that monoclonal antibody 7D2 implies the SARS-CoV-2 spike sequence was in hand earlier than the official timeline allows. This board tests that timing claim against the published record and scores competing explanations.</p>
+  <div class="meta">
+    <span>David Relman was not contacted, and he has more access than this page does: he has corresponded with the authors and with <em>Nature</em>. The authors were written to on 19 December 2026 and had not replied when this page was last built.</span>
+    <span><a href="#sources" data-tab="sources"><span id="meta-sources"></span> numbered sources</a></span>
+  </div>
+</div></header>
+
+<main>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="panels"></div>
+</main>
+
+<footer><div>
+  Built by Gilles Demaneuf using Claude Work (Opus 5).
+</div></footer>
+
+<script>
+(async () => {
+const [RAW_R, RAW_F] = await Promise.all([
+  fetch("ranked.json").then(r => r.json()),
+  fetch("feasibility.json").then(r => r.json())
+]);
+/* build.py and montecarlo.py write these two files; the page holds no copy of
+   either. The pack arrives wrapped in its own metadata and the model keeps the
+   bought chain and the floor under chain_days, so both are named here the way
+   the rest of this file reads them. */
+const R = { ...RAW_R, evidence: RAW_R.evidence.items, evidence_version: RAW_R.evidence.version };
+const F = { ...RAW_F, bought_cdf: RAW_F.bought.cdf, chain_min: RAW_F.chain_days.min };
+
+document.getElementById("meta-sources").textContent = R.evidence.length;
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const DAY = 86400000;
+const msOf = iso => Date.parse(iso + "T00:00:00Z");
+const fmtDay = iso => {
+  if (!iso) return "—";
+  const d = new Date(iso + (iso.length === 10 ? "T00:00:00Z" : ""));
+  return isNaN(d) ? esc(iso) : new Intl.DateTimeFormat("en-NZ", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" }).format(d);
+};
+const shortDay = iso => {
+  const d = new Date(iso + "T00:00:00Z");
+  return d.getUTCDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getUTCMonth()];
+};
+const gap = (a, b) => Math.round((msOf(b) - msOf(a)) / DAY);
+const addDays = (iso, n) => new Date(msOf(iso) + n * DAY).toISOString().slice(0, 10);
+const pc = v => v > 0 && v < 0.005 ? "<1%" : Math.round(v * 100) + "%";
+const plural = (n, w) => n + " " + w + (n === 1 ? "" : "s");
+
+const EV_MAP = new Map(R.evidence.map((e, i) => [e.id, { ...e, num: i + 1 }]));
+/* An id cited on the page that the pack does not hold. It renders as a visible
+   marker and is listed at the head of the Sources tab, so a claim can never
+   point at nothing in silence. */
+const MISSING = new Set();
+function ref(ids) {
+  return String(ids).split(",").map(raw => {
+    const id = raw.trim();
+    const e = EV_MAP.get(id);
+    if (!e) { MISSING.add(id); return `<sup class="ref">[?${esc(id)}]</sup>`; }
+    return `<sup class="ref"><a href="#sources" data-src="${esc(id)}" title="${esc(id)} · Grade ${esc(e.grade)}">${e.num}${esc(e.grade)}</a></sup>`;
+  }).join('<sup class="ref">,</sup>');
+}
+
+/* ---------- shared state ----------
+   The page's defaults, and every position its controls can take. Dates and run
+   lengths here are typed, not generated: each carries the evidence id it rests on,
+   or says in its label that it is hypothetical or an estimate. */
+const STATE = {
+  dl: "feb2",            // Nature receipt. Binds the antibody only if that work was in the file.
+  supply: "2020-01-22",  // RBD first-sale filing. The 23 Jan S1 date is a press report, kept as an option.
+  clock: "sequence",     // "sequence" | "protein"
+  shape: "robust",       // "robust" | "weibull" | "lognormal" | "peaked" | "uniform"
+  k: F.param_default.weibull,
+  sigma: F.param_default.lognormal,
+  rho: F.rho_default,
+  runDays: 18,           // Methods-compatible minimum (RIMMS day 8 + Harvard 10d)
+  tailDays: 3,           // Unpurified supernatant (v1 Methods)
+  bandFilter: "all",
+  srcQuery: "",
+};
+
+const SUPPLY_OPTS = [
+  { v: "2020-01-11", short: "11 Jan", label: "11 Jan — public sequence", src: "E13", desc: "day the genome sequence became public" },
+  { v: "2020-01-15", short: "15 Jan", label: "15 Jan — hypothetical early aliquot", src: null, desc: "hypothetical pre-listing transfer, four days after the public sequence the company itself gives as the start of its work (no public record)" },
+  { v: "2020-01-19", short: "19 Jan", label: "19 Jan — hypothetical early aliquot", src: null, desc: "hypothetical pre-listing transfer (no public record)" },
+  { v: "2020-01-22", short: "22 Jan", label: "22 Jan — filing says the RBD went on sale", src: "E07", desc: "a filing for Spike RBD, a different product. One calendar day before the press report about S1" },
+  { v: "2020-01-23", short: "23 Jan", label: "23 Jan — press says S1 was produced", src: "E07", desc: "a press report that the company produced S1 that day, not a receipt by this laboratory" },
+];
+const DL_OPTS = [
+  { key: "feb2", date: "2020-02-02", label: "2 Feb — Nature received the manuscript (lead)", short: "2 Feb", src: "E03" },
+  { key: "feb7", date: "2020-02-07", label: "7 Feb — author approved a file that contains 7D2", short: "7 Feb", src: "E02,E23" },
+  { key: "feb11", date: "2020-02-11", label: "11 Feb — that file appeared", short: "11 Feb", src: "E01" },
+];
+const RUN_OPTS = [
+  { v: 18, label: "18 d — RIMMS-min (day 8 + 10 d screen)" },
+  { v: 22, label: "22 d — RIMMS-slow (day 8 + 14 d screen)" },
+  { v: 17, label: "17 d — Yu 2005 stress test (DNA, day 7 + 10 d)" },
+  { v: 15, label: "15 d — composite floor (7 + 8 d)" },
+  { v: 41, label: "41.5 d — Bao 2026 email midpoint (40–43 d)" },
+];
+
+/* ---------- feasibility helpers ----------
+   Every percentage on the page comes from these. A percentage is the model's CDF
+   (feasibility.json, written by montecarlo.py) read at the whole days between a
+   start date and a deadline: P(chain takes no longer than the days available).
+     cdfVal      one configuration, "family|parameter|rho", at a number of days
+     poolAt      the lead figure: the plain mean over all eleven Weibull and
+                 lognormal parameter settings, at one rho
+     activeProb  the same for whichever family the controls select
+     bandSpanKeys  the configurations the shaded band covers: every pooled setting
+                 at the current rho, or one family over all its settings and rhos
+     evenBetDate first start date on which poolAt falls below a half */
+const POOL = ["weibull", "lognormal"];
+const dlObj = key => DL_OPTS.find(x => x.key === key) || DL_OPTS[0];
+const supplyObj = iso => SUPPLY_OPTS.find(x => x.v === iso) || SUPPLY_OPTS[0];
+const store = () => STATE.clock === "protein" ? F.bought_cdf : F.cdf;
+const cdfVal = (st, key, days) => days < 0 ? 0 : (st[key] || [])[Math.min(days, F.cdf_max)];
+const poolKeys = r => POOL.flatMap(sh => F.params[sh].map(p => `${sh}|${p}|${r}`));
+const poolAt = (st, days, r) => {
+  const ks = poolKeys(r);
+  return ks.reduce((s, k) => s + cdfVal(st, k, days), 0) / ks.length;
+};
+const activeProb = (st, iso, dlKey) => {
+  const n = gap(iso, dlObj(dlKey).date);
+  if (STATE.shape === "robust") return poolAt(st, n, STATE.rho);
+  const p = STATE.shape === "weibull" ? STATE.k : STATE.shape === "lognormal" ? STATE.sigma : "0";
+  return cdfVal(st, `${STATE.shape}|${p}|${STATE.rho}`, n);
+};
+const bandSpanKeys = () => {
+  if (STATE.shape === "robust") return poolKeys(STATE.rho);
+  return F.params[STATE.shape].flatMap(p => F.rhos.map(r => `${STATE.shape}|${p}|${r}`));
+};
+const evenBetDate = (st, dlKey) => {
+  const dlDate = dlObj(dlKey).date;
+  for (const d of F.dates) {
+    if (poolAt(st, gap(d, dlDate), STATE.rho) < 0.5) return d;
+  }
+  return null;
+};
+
+/* ---------- Figure: sensitivity curve (light/dark safe) ----------
+   x: start date. y: activeProb at the selected deadline. The band is the pointwise
+   minimum and maximum over bandSpanKeys, a range over assumptions and not a
+   confidence interval. On the sequence clock the line is
+   dotted after 11 January, when the sequence was public. */
+function renderCurveSvg() {
+  const W = 860, H = 310, L = 52, Rpad = 18, T = 26, B = 48;
+  const x0 = L, x1 = W - Rpad, y0 = T, y1 = H - B;
+  const ds = F.dates, N = ds.length;
+  const X = i => x0 + (x1 - x0) * i / (N - 1);
+  const Y = p => y1 - (y1 - y0) * p;
+  const st = store(), dlDate = dlObj(STATE.dl).date;
+  const seqMode = STATE.clock === "sequence";
+  const iPub = Math.max(0, ds.indexOf("2020-01-11"));
+  const cut = seqMode ? iPub : N - 1;
+
+  const keys = bandSpanKeys();
+  const curves = keys.map(k => ds.map(d => cdfVal(st, k, gap(d, dlDate))));
+  const lo = ds.map((_, i) => Math.min(...curves.map(c => c[i])));
+  const hi = ds.map((_, i) => Math.max(...curves.map(c => c[i])));
+  const mid = ds.map(d => activeProb(st, d, STATE.dl));
+  const poolMid = ds.map(d => poolAt(st, gap(d, dlDate), STATE.rho));
+
+  const seg = (arr, a, b) => arr.slice(a, b + 1).map((v, k) => (k ? "L" : "M") + X(a + k).toFixed(1) + " " + Y(v).toFixed(1)).join("");
+  const poly = (a, b) => seg(hi, a, b) + lo.slice(a, b + 1).reverse().map((v, k) => "L" + X(b - k).toFixed(1) + " " + Y(v).toFixed(1)).join("") + "Z";
+
+  const out = [];
+  for (let g = 0; g <= 100; g += 25) {
+    const y = Y(g / 100);
+    out.push(`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="var(--rule)" stroke-width="1"/>`);
+    out.push(`<text x="${x0 - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--mute)" font-family="var(--mono)">${g}%</text>`);
+  }
+  ds.forEach((d, i) => {
+    if (!d.endsWith("-01") && !d.endsWith("-15")) return;
+    out.push(`<line x1="${X(i)}" y1="${y1}" x2="${X(i)}" y2="${y1 + 5}" stroke="var(--mute)" stroke-width="1"/>`);
+    out.push(`<text x="${X(i)}" y="${y1 + 19}" text-anchor="middle" font-size="11" fill="var(--mute)">${esc(shortDay(d))}</text>`);
+  });
+
+  if (seqMode) {
+    out.push(`<rect x="${X(cut)}" y="${y0}" width="${x1 - X(cut)}" height="${y1 - y0}" fill="var(--ink)" opacity="0.045"/>`);
+    out.push(`<text x="${X(cut) + 6}" y="${y1 - 8}" font-size="10.5" fill="var(--mute)">public sequence from 11 Jan</text>`);
+  }
+  out.push(`<path d="${poly(0, cut)}" fill="var(--acc)" opacity="0.14"/>`);
+  if (cut < N - 1) out.push(`<path d="${poly(cut, N - 1)}" fill="var(--acc)" opacity="0.06"/>`);
+  if (STATE.shape !== "robust") {
+    out.push(`<path d="${seg(poolMid, 0, cut)}" fill="none" stroke="var(--mute)" stroke-width="1.6" stroke-dasharray="5 4"/>`);
+  }
+  out.push(`<path d="${seg(mid, 0, cut)}" fill="none" stroke="var(--acc)" stroke-width="2.6"/>`);
+  if (cut < N - 1) out.push(`<path d="${seg(mid, cut, N - 1)}" fill="none" stroke="var(--acc)" stroke-width="2.2" stroke-dasharray="3 4" opacity="0.7"/>`);
+
+  if (seqMode) {
+    const marks = [
+      { d: "2019-12-27", row: 0 },
+      { d: "2019-12-28", row: 1 },
+      { d: "2020-01-05", row: 0 },
+      { d: "2020-01-11", row: 0 },
+    ];
+    marks.forEach(m => {
+      const i = ds.indexOf(m.d);
+      if (i < 0) return;
+      out.push(`<line x1="${X(i)}" y1="${y0}" x2="${X(i)}" y2="${y1}" stroke="var(--mute)" stroke-width="1" stroke-dasharray="2 3" opacity="0.7"/>`);
+      out.push(`<circle cx="${X(i)}" cy="${Y(mid[i])}" r="4" fill="var(--acc)"/>`);
+      out.push(`<text x="${X(i)}" y="${m.row ? y0 - 4 : y0 - 15}" text-anchor="middle" font-size="10.5" fill="var(--mute)" font-family="var(--mono)">${shortDay(m.d)}</text>`);
+    });
+  }
+
+  const si = ds.indexOf(STATE.supply);
+  if (si >= 0) {
+    out.push(`<line x1="${X(si)}" y1="${y0}" x2="${X(si)}" y2="${y1}" stroke="var(--bad)" stroke-width="1.6"/>`);
+    if (!seqMode) out.push(`<circle cx="${X(si)}" cy="${Y(mid[si])}" r="4.5" fill="var(--bad)"/>`);
+    out.push(`<text x="${X(si)}" y="${y0 - 4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--bad)" font-family="var(--mono)">${shortDay(STATE.supply)}${seqMode ? " (protein)" : ""}</text>`);
+  }
+
+  out.push(`<line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="var(--ink)" stroke-width="1.2"/>`);
+  out.push(`<text x="${x0}" y="${H - 8}" font-size="11.5" fill="var(--mute)">${seqMode ? "Start date: S1 sequence in hand" : "Start date: S1 protein in hand"} &rarr;</text>`);
+  out.push(`<text transform="translate(14 ${(y0 + y1) / 2}) rotate(-90)" text-anchor="middle" font-size="11.5" fill="var(--mute)">P(finishes by ${esc(dlObj(STATE.dl).short)})</text>`);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Feasibility curve against ${esc(fmtDay(dlDate))}">${out.join("")}</svg>`;
+}
+
+/* ---------- deterministic rows ----------
+   Arithmetic only, nothing sampled: start + antigen + run + write-up against the
+   deadline. The antigen step is 7 days on a sequence start (our estimate, the low end
+   of the model's first stage) and 0 where the protein itself is the start. Feeds the
+   figure below and the table under it. */
+function deterministicRows() {
+  const dlDate = dlObj(STATE.dl).date;
+  const run = STATE.runDays, tail = STATE.tailDays;
+  const agInHouse = 7;
+  const sup = supplyObj(STATE.supply);
+  const rows = [
+    { label: "27 Dec, sequence in hand", sub: "handed to the Institute that day. Not the virus. Plus a 7-day antigen, our estimate", src: "E10", start: "2019-12-27", ag: agInHouse, run, tail },
+    { label: "28 Dec, sequence in hand", sub: "a complete genome lodged at GenBank from an institute with eight authors on this paper. Not the virus. Plus a 7-day antigen, our estimate", src: "E11", start: "2019-12-28", ag: agInHouse, run, tail },
+    { label: "5 Jan, sequence in hand", sub: "the official genome. Not the virus. Plus a 7-day antigen, our estimate", src: "E17", start: "2020-01-05", ag: agInHouse, run, tail },
+    { label: "11 Jan, sequence in hand", sub: "the day the sequence was made public. Not the virus. Plus a 7-day antigen, our estimate", src: "E13", start: "2020-01-11", ag: agInHouse, run, tail },
+    { label: `Protein in hand (${sup.short})`, sub: "not a sequence date and not the virus. A control for the protein, not a receipt", src: sup.src, start: STATE.supply, ag: 0, run, tail, highlight: true },
+  ];
+  return { rows, dlDate };
+}
+
+const FIG_SANS = "-apple-system, Helvetica, Arial, Inter, sans-serif";
+
+/* Figure: "Does this setting finish by the deadline?" One bar per deterministic row. */
+function renderQuestionFigure() {
+  const { rows, dlDate } = deterministicRows();
+  const W = 760, labelW = 228, R = 18, top = 28, rowH = 64;
+  const H = top + rows.length * rowH + 22;
+  const lo = msOf("2019-12-22"), hi = msOf("2020-02-16");
+  const X = t => labelW + (Math.min(Math.max(t, lo), hi) - lo) / (hi - lo) * (W - labelW - R);
+  const ink = "#1a1a1a", mute = "#5f5f5f", ok = "#1f7a4d", bad = "#b42318", amber = "#9a6700";
+  const out = [`<rect width="${W}" height="${H}" fill="#fff"/>`];
+  ["2019-12-27", "2020-01-05", "2020-01-11", "2020-01-23", "2020-02-01", "2020-02-11"].forEach(d => {
+    const x = X(msOf(d));
+    out.push(`<line x1="${x}" y1="${top - 4}" x2="${x}" y2="${H - 18}" stroke="#e7e5e4"/>`);
+    out.push(`<text x="${x}" y="${H - 4}" text-anchor="middle" font-size="11" fill="${mute}">${shortDay(d)}</text>`);
+  });
+  const dlX = X(msOf(dlDate));
+  out.push(`<line x1="${dlX}" y1="4" x2="${dlX}" y2="${H - 18}" stroke="${ink}" stroke-width="1.5"/>`);
+  out.push(`<text x="${Math.min(dlX + 6, W - 8)}" y="14" text-anchor="${dlX > W - 90 ? "end" : "start"}" font-size="10.5" font-weight="600" fill="${ink}">${esc(shortDay(dlDate))} deadline</text>`);
+  rows.forEach((r, i) => {
+    const y = top + i * rowH;
+    const total = r.ag + r.run + r.tail;
+    const slack = gap(r.start, dlDate) - total;
+    const phrase = slack > 0 ? `fits, ${slack} ${slack === 1 ? "day" : "days"} to spare` : slack === 0 ? "arrives on the day" : `misses by ${-slack} ${slack === -1 ? "day" : "days"}`;
+    const col = slack > 0 ? ok : slack === 0 ? amber : bad;
+    out.push(`<text x="14" y="${y + 14}" font-size="13" font-weight="600" fill="${ink}">${esc(r.label)}</text>`);
+    out.push(`<text x="14" y="${y + 30}" font-size="11" font-weight="600" fill="${col}">${esc(phrase)}</text>`);
+    const t0 = msOf(r.start);
+    const seg = (startMs, days, fill, stroke, txt, dash, textFill) => {
+      if (days <= 0) return "";
+      const x0 = X(startMs), w = Math.max(2, X(startMs + days * DAY) - x0);
+      return `<rect x="${x0}" y="${y + 38}" width="${w}" height="18" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="1.2"${dash ? ' stroke-dasharray="3 2"' : ""}/>` +
+        (w > 26 ? `<text x="${x0 + w / 2}" y="${y + 50.5}" text-anchor="middle" font-size="9.5" fill="${textFill || ink}">${esc(txt)}</text>` : "");
+    };
+    out.push(seg(t0, r.ag, "#fbf2de", "#b77d00", r.ag ? r.ag + " d" : "", false, "#b77d00"));
+    out.push(seg(t0 + r.ag * DAY, r.run, "#f1f0ec", "#b9b6aa", r.run + " d"));
+    out.push(seg(t0 + (r.ag + r.run) * DAY, r.tail, "#faf9f5", "#b9b6aa", r.tail + " d", true, mute));
+    if (slack < 0) out.push(`<text x="${Math.min(X(t0 + total * DAY) + 8, W - 12)}" y="${y + 51}" font-size="13" font-weight="600" fill="${bad}">×</text>`);
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" font-family="${FIG_SANS}" role="img" aria-label="${rows.length} starts drawn forward to the deadline the controls are set to, each a bar of an antigen step, the run the controls are set to, and a dashed write-up">${out.join("")}</svg>`;
+}
+
+/* Figure: "The workings." Two protocols run BACK from 7 February 2020. Fixed: it follows
+   no control. Its durations are typed here: 43 days from the email (E08), 66 and 94
+   from the published protocols named in the figure, 7 to 12 for the antigen and 3 to 5
+   for the write-up, which are our estimates. */
+function renderWorkingsFigure() {
+  const end = "2020-02-07";
+  const W = 760, H = 270;
+  const ink = "#1a1a1a", mute = "#5f5f5f", gold = "#b77d00", red = "#c0392b";
+  const axisY = 22, plotL = 18, plotR = 640;
+  const lo = msOf("2019-10-15"), hi = msOf("2020-02-12");
+  const X = t => plotL + (Math.min(Math.max(t, lo), hi) - lo) / (hi - lo) * (plotR - plotL);
+  const out = [`<rect width="${W}" height="${H}" fill="#fff"/>`];
+  [["2019-11-01", "Nov 2019"], ["2019-12-01", "Dec"], ["2020-01-01", "Jan 2020"], ["2020-02-01", "Feb"]].forEach(([d, lab]) => {
+    const x = X(msOf(d));
+    out.push(`<line x1="${x}" y1="${axisY}" x2="${x}" y2="${axisY + 6}" stroke="${ink}" stroke-width="1.2"/>`);
+    out.push(`<text x="${x}" y="${axisY + 18}" text-anchor="middle" font-size="11" fill="${mute}">${lab}</text>`);
+  });
+  out.push(`<line x1="${plotL}" y1="${axisY}" x2="${plotR}" y2="${axisY}" stroke="${ink}" stroke-width="1.2"/>`);
+  const dlX = X(msOf(end));
+  out.push(`<line x1="${dlX}" y1="4" x2="${dlX}" y2="${H - 8}" stroke="${ink}" stroke-width="1.6"/>`);
+  out.push(`<text x="${dlX + 6}" y="${axisY - 10}" font-size="10.5" font-weight="600" fill="${ink}">7 Feb 2020</text>`);
+  out.push(`<text x="${dlX + 6}" y="${axisY + 32}" font-size="10" fill="${mute}">bioRxiv submission</text>`);
+  out.push(`<text x="${dlX + 6}" y="${axisY + 43}" font-size="10" fill="${mute}">names 7D2</text>`);
+
+  const bar = (x, y, w, h, fill, stroke, dash) =>
+    `<rect x="${x}" y="${y}" width="${Math.max(2, w)}" height="${h}" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="1.2"${dash ? ' stroke-dasharray="3 2"' : ""}/>`;
+
+  // Email: one drawn reading, 7 + 43 + 3, ending 7 Feb, so the bar starts 16 Dec.
+  // The 9–16 Dec callout is that reading with the antigen at 7–12 days and the write-up at 3–5.
+  const emailStart = msOf(addDays(end, -(7 + 43 + 3)));
+  const y1 = 100;
+  out.push(`<text x="18" y="${y1}" font-size="13" font-weight="600" fill="${ink}">The protocol the authors describe by email</text>`);
+  out.push(`<text x="${dlX - 8}" y="${y1}" text-anchor="end" font-size="11" font-weight="600" fill="${gold}">sequence in hand: 9–16 Dec 2019</text>`);
+  out.push(`<text x="18" y="${y1 + 16}" font-size="10.5" fill="${mute}">43 days, two doses three weeks apart. From Bao’s 2026 email. The paper itself describes no procedure.</text>`);
+  const by = y1 + 26;
+  const w7 = X(emailStart + 7 * DAY) - X(emailStart);
+  const w43 = X(emailStart + 50 * DAY) - X(emailStart + 7 * DAY);
+  const w3 = X(emailStart + 53 * DAY) - X(emailStart + 50 * DAY);
+  out.push(bar(X(emailStart), by, w7, 21, "#fbf2de", gold));
+  out.push(`<text x="${X(emailStart) + w7 / 2}" y="${by + 14}" text-anchor="middle" font-size="9.5" fill="${gold}">7 d</text>`);
+  out.push(bar(X(emailStart) + w7, by, w43, 21, "#f1f0ec", "#b9b6aa"));
+  out.push(`<text x="${X(emailStart) + w7 + w43 / 2}" y="${by + 14}" text-anchor="middle" font-size="9.5" fill="${ink}">immunise, fuse, screen — 43 d</text>`);
+  out.push(bar(X(emailStart) + w7 + w43, by, w3, 21, "#faf9f5", "#b9b6aa", true));
+  out.push(`<text x="${X(emailStart) + w7 + w43 + w3}" y="${by + 14}" text-anchor="end" font-size="9.5" fill="${mute}">3 d</text>`);
+  const x9 = X(msOf("2019-12-09")), x16 = X(emailStart);
+  out.push(`<line x1="${x9}" y1="${by + 28}" x2="${x16}" y2="${by + 28}" stroke="${gold}" stroke-width="1.6"/>`);
+  out.push(`<line x1="${x9}" y1="${by + 24}" x2="${x9}" y2="${by + 32}" stroke="${gold}" stroke-width="1.6"/>`);
+  out.push(`<line x1="${x16}" y1="${by + 24}" x2="${x16}" y2="${by + 32}" stroke="${gold}" stroke-width="1.6"/>`);
+  out.push(`<text x="${(x9 + x16) / 2}" y="${by + 43}" text-anchor="middle" font-size="9.5" fill="${gold}">sequence in hand</text>`);
+
+  // Conventional published protocols. 7+66+3 lands 23 Nov; 12+94+5 lands 19 Oct.
+  const y2 = 190;
+  out.push(`<text x="18" y="${y2}" font-size="13" font-weight="600" fill="${ink}">Published conventional protocols</text>`);
+  out.push(`<text x="${dlX - 8}" y="${y2}" text-anchor="end" font-size="11" font-weight="600" fill="${red}">sequence in hand: 19 Oct – 23 Nov 2019</text>`);
+  out.push(`<text x="18" y="${y2 + 16}" font-size="10.5" fill="${mute}">66 to 94 days. OHSU core, day 66. Thermo Fisher, day 94. Greenfield: seldom takes less than two months.</text>`);
+  const convL = X(msOf("2019-10-19"));
+  const convR = X(msOf(addDays(end, -3)));
+  const tailW = X(msOf(end)) - convR;
+  const cy = y2 + 26;
+  out.push(`<path d="M${convR} ${cy} L${convL + 10} ${cy} L${convL} ${cy + 10.5} L${convL + 10} ${cy + 21} L${convR} ${cy + 21} Z" fill="#f1f0ec" stroke="#b9b6aa" stroke-width="1.2"/>`);
+  out.push(`<text x="${convL + 16}" y="${cy + 14}" font-size="9.5" fill="${ink}">immunise, fuse, screen — 66 to 94 d</text>`);
+  out.push(bar(convR, cy, tailW, 21, "#faf9f5", "#b9b6aa", true));
+  out.push(`<text x="${convR + tailW}" y="${cy + 14}" text-anchor="end" font-size="9.5" fill="${mute}">3 d</text>`);
+
+  return `<svg viewBox="0 0 ${W} ${H}" font-family="${FIG_SANS}" role="img" aria-label="Two protocols run back from 7 February 2020. The email account puts the sequence in hand on 9 to 16 December. OHSU day 66, Thermo day 94 and Greenfield put it between 19 October and 23 November.">${out.join("")}</svg>`;
+}
+
+/* The readings worth comparing. Not the slider grid: a protein protocol, the
+   most favourable composite, and the three sequence dates, each against all
+   three deadlines. A 19 Jan aliquot and a whole Yu DNA protocol are omitted. */
+function renderChoices() {
+  // fuse and screen are days after the protein is in hand. The 7-day antigen,
+  // where there is one, sits before that, and the date it is in hand is computed
+  // from it rather than written down. tail is the write-up.
+  const AG = 7;
+  const rows = [
+    { name: "S1, if the lab had it the day of the first-sale filing", sub: "22 January is a filing that Spike RBD, a different product, went on sale. This row starts the pipeline that day. It is not a record that this laboratory had received S1. Fusion on day 8, screen of 10 days, write-up of 3.", src: "E04,E07", seq: null, protein: "2020-01-22", fuse: 8, screen: 10, tail: 3, bought: true },
+    { name: "Same run, started the day after", sub: "23 January is a press report that the company produced S1. This row starts the pipeline that day instead. Neither date is a receipt by this laboratory. Same 8, 10 and 3 after the protein is in hand.", src: "E07", seq: null, protein: "2020-01-23", fuse: 8, screen: 10, tail: 3, bought: true },
+    { name: "Filing date, most favourable composite", sub: "Protein in hand on 22 January, the first-sale filing. Fusion day 7 and an 8-day screen, borrowed from two protocols, then 3 days.", src: "E19,E26", seq: null, protein: "2020-01-22", fuse: 7, screen: 8, tail: 3, bought: true },
+    { name: "Handover, antigen made in house", sub: "Sequence on 27 Dec. 7 days to the antigen, then 8, 10 and 3.", src: "E10", seq: "2019-12-27", ag: AG, fuse: 8, screen: 10, tail: 3, bought: false },
+    { name: "GenBank submission, antigen made in house", sub: "Sequence on 28 Dec, the day a complete genome from a co-author institute was lodged at GenBank. Same 7, then 8, 10 and 3.", src: "E11", seq: "2019-12-28", ag: AG, fuse: 8, screen: 10, tail: 3, bought: false },
+    { name: "Official genome, same chain", sub: "Sequence on 5 Jan. Same 7, then 8, 10 and 3.", src: "E17", seq: "2020-01-05", ag: AG, fuse: 8, screen: 10, tail: 3, bought: false },
+    { name: "Public sequence, same chain", sub: "Sequence on 11 Jan. Same 7, then 8, 10 and 3.", src: "E13", seq: "2020-01-11", ag: AG, fuse: 8, screen: 10, tail: 3, bought: false },
+  ].map(r => r.seq ? { ...r, protein: addDays(r.seq, r.ag) } : r);
+  const stamp = iso => `<span class="nowrap">${esc(shortDay(iso))}</span>`;
+  const when = r => {
+    const fusion = addDays(r.protein, r.fuse);
+    const supernatant = addDays(r.protein, r.fuse + r.screen);
+    const done = addDays(r.protein, r.fuse + r.screen + r.tail);
+    return { fusion, supernatant, done, need: gap(r.seq || r.protein, done) };
+  };
+  const prob = (r, key) => r.bought
+    ? poolAt(F.bought_cdf, gap(r.protein, dlObj(key).date), STATE.rho)
+    : poolAt(F.cdf, gap(r.seq, dlObj(key).date), STATE.rho);
+  const slackOf = (r, key) => gap(r.seq || r.protein, dlObj(key).date) - when(r).need;
+  const hit = (r, key) => {
+    const slack = slackOf(r, key);
+    const sign = slack > 0 ? "+" + slack : String(slack);
+    const on = key === STATE.dl ? " style=\"background:var(--panel)\"" : "";
+    return `<td class="nowrap"${on}><strong>${pc(prob(r, key))}</strong><br><span class="${slack >= 0 ? "c-ok" : "c-bad"}">${sign} d</span></td>`;
+  };
+  const ordered = rows
+    .map(r => ({ r, p2: prob(r, "feb2"), slack: slackOf(r, "feb2") }))
+    .sort((a, b) => b.p2 - a.p2 || b.slack - a.slack)
+    .map(x => x.r);
+  const show = ["feb2", "feb7"];
+  return `
+  <section class="card" id="choices">
+    <h2>Which starts reach the deadline, and which do not</h2>
+    <p class="small muted">Every row takes one date the sequence or the protein could have been in hand, adds the same run &mdash; 8 days to fusion, 10 more to a screenable supernatant, 3 to write up &mdash; and asks whether that finishes in time. Both deadlines are printed side by side, so <strong>nothing in this table moves when the controls further down are moved.</strong> The controls govern the figure and the curve below it, not these rows.</p>
+    <p><strong>Which deadline the chain is measured against moves these figures further than any question about the evidence does.</strong> ${(() => {
+      const at = (d, k) => pc(poolAt(F.cdf, gap(d, dlObj(k).date), STATE.rho));
+      return `On 2 February, the day Nature received the manuscript, a sequence in hand on 27 December gives the antibody work a ${at("2019-12-27", "feb2")} chance of being finished in time &mdash; that is, the share of simulated runs in which all four stages are done by the deadline. On 28 December the chance is ${at("2019-12-28", "feb2")}. Against 7 February the same two dates give ${at("2019-12-27", "feb7")} and ${at("2019-12-28", "feb7")}, and the public release of 11 January rises from ${at("2020-01-11", "feb2")} to ${at("2020-01-11", "feb7")}.`;
+    })()} 2 February is the earlier and therefore the harder of the two, and it assumes the antibody work was already in the manuscript that was sent; 7 February is the day a file that contains 7D2 was approved${ref("E02,E23")}, and assumes nothing about what Nature received. Nothing available settles which of them binds the antibody, so both columns are printed and all three are on the control below.</p>
+    <p>27 and 28 December are the two dates worth separating. On the 27th a near-complete genome reached the Institute of Pathogen Biology${ref("E10")}; on the 28th a complete genome from that institute was lodged at GenBank${ref("E11")}, and eight of this paper&rsquo;s authors give it as their affiliation${ref("E05")}.</p>
+    <p class="small muted">The percentage is not a count of what happened. Each stage is drawn from an assumed distribution, a Weibull or a lognormal, and the stages share one urgency factor, a correlation, so they run fast together or slow together. The figure uses that factor at ${STATE.rho}. Both are set out under <a href="#method-draws" data-tab="sources">Sources and method</a>. The days under the percentage are the written-up chain in that row, and a minus sign finishes after the deadline. The 7-day antigen is this project&rsquo;s estimate.</p>
+    <div class="table-wrap">
+      <table style="font-size:13px">
+        <thead><tr>
+          <th>Run</th>
+          <th class="nowrap">By 2 Feb (lead)</th>
+          <th class="nowrap">By 7 Feb (more time)</th>
+          <th class="nowrap">Sequence</th>
+          <th class="nowrap">Antigen in hand</th>
+          <th class="nowrap">Fusion</th>
+          <th class="nowrap">Supernatant</th>
+          <th class="nowrap">Written up</th>
+        </tr></thead>
+        <tbody>
+          ${ordered.map(r => {
+            const w = when(r);
+            return `<tr>
+              <td><strong>${esc(r.name)}</strong>${ref(r.src)}<br><span class="small muted">${esc(r.sub)}</span></td>
+              ${show.map(k => hit(r, k)).join("")}
+              <td class="nowrap">${r.seq ? stamp(r.seq) : "<span class=\"small muted\">not fixed by this row</span>"}</td>
+              <td>${stamp(r.protein)}</td>
+              <td>${stamp(w.fusion)}</td>
+              <td>${stamp(w.supernatant)}</td>
+              <td>${stamp(w.done)}</td>
+            </tr>`;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin-top:10px">Bao&rsquo;s 2026 email is not a row in this table${ref("E08")}. It gives durations and never a date, so on its own it dates nothing. What can be added up is about 40 to 43 days from the first injection to a supernatant that binds S1: two doses three weeks apart, the spleen seven days after the second, screening begun 7 to 10 days after fusion, and binding about five days after that. He gives no length for making the protein and none for writing. Read at face value, &ldquo;at the outset the pathogen had not yet been identified&rdquo; places the first injection before identification. Three limits belong beside that reading. The email never names a day. A partial sequence of a pathogen not yet identified is what the documented late-December work produced${ref("E10")}. And the email was written in November 2026 about work done in 2020. Relman&rsquo;s window of 9 to 16 December does not follow from it. That window is what appears when a 43-day immunisation, plus a protein step and a write-up he supplied, is run backward from 7 February, the date he used. It is his arithmetic, and the email does not state it.</p>
+  </section>`;
+}
+
+/* ---------- Tab 1: Finding ---------- */
+function renderFinding() {
+  const dl = dlObj(STATE.dl);
+  const sup = supplyObj(STATE.supply);
+  const p27 = activeProb(F.cdf, "2019-12-27", STATE.dl);
+  const p28 = activeProb(F.cdf, "2019-12-28", STATE.dl);
+  const p05 = activeProb(F.cdf, "2020-01-05", STATE.dl);
+  const p11 = activeProb(F.cdf, "2020-01-11", STATE.dl);
+  const pSup = activeProb(F.bought_cdf, STATE.supply, STATE.dl);
+  const p27on = k => activeProb(F.cdf, "2019-12-27", k);
+  const eb = evenBetDate(F.cdf, STATE.dl);
+
+  // Guarded sensitivity comparison text (never prints "0% to 0%")
+  const wLo = cdfVal(F.cdf, `weibull|${F.params.weibull[0]}|${STATE.rho}`, gap("2020-01-11", dl.date));
+  const wHi = cdfVal(F.cdf, `weibull|${F.params.weibull[F.params.weibull.length - 1]}|${STATE.rho}`, gap("2020-01-11", dl.date));
+  const sensLine = (wLo === 0 && wHi === 0)
+    ? `At the ${esc(dl.short)} deadline (${gap("2020-01-11", dl.date)} days from 11 Jan), 11 Jan stays at <strong>0%</strong> across every Weibull shape setting because the four-stage floor is ${F.chain_min} days.`
+    : `At the ${esc(dl.short)} deadline, sweeping Weibull shape <code>k</code> across [${F.params.weibull[0]}, ${F.params.weibull[F.params.weibull.length - 1]}] moves 11 Jan from <strong>${pc(wLo)}</strong> to <strong>${pc(wHi)}</strong>.`;
+
+  const det = deterministicRows();
+  /* Every block that redraws names the settings it is drawn on, so the link between
+     a control and the figures it governs shows where it is used and not only where
+     it is set. Move a control and these lines move with the figures. */
+  const settingsNow = `deadline ${esc(dl.short)}, run ${STATE.runDays} days, write-up ${STATE.tailDays} days, and S1 in the laboratory on ${esc(sup.short)}`;
+
+  const protRun = STATE.runDays + STATE.tailDays;
+  const protFinish = addDays(STATE.supply, protRun);
+  const protSlack = gap(STATE.supply, dl.date) - protRun;
+
+  return `
+  <section class="card verdict">
+    <p class="big">The 7D2 antibody does not force a sequence before 27 December.</p>
+    <p>The figures open on 2 February, the day Nature received the manuscript${ref("E03")}. That date binds the antibody only if the work was already in the file. The date is public. The file is not. Relman makes the same assumption and asks Nature for the version.</p>
+    <p>7 February is the first day 7D2 is known to be in a document, when the author approved the preprint${ref("E02,E23")}. 11 February is the day that document appeared${ref("E01")}. From a sequence in hand on 27 December, the chance that the antibody work was finished in time is ${pc(p27on("feb2"))} against 2 February, ${pc(p27on("feb7"))} against 7 February and ${pc(p27on("feb11"))} against 11 February.${STATE.dl === "feb2" ? "" : ` The table below is on ${esc(dl.short)}, not on the lead date.`}</p>
+    <p>The Methods say &ldquo;purified 2019-nCoV S1 protein (Sino biological)&rdquo;${ref("E04")}, with no verb and no catalogue number in the first preprint. A filing says Spike RBD, a different product, went on sale on 22 January. A press report says the company produced S1 on 23 January${ref("E07")}. Neither date says this laboratory had received S1. A page archived on 24 January offers S1 with no catalogue number. An investor note of 1 February still calls S1 forthcoming. Catalogue 40591-V08H is first visible on 14 February. None of these is a receipt by this laboratory.</p>
+    <p>On the run in the table, ${STATE.runDays} days to a supernatant and ${STATE.tailDays} to write it up, protein in hand on ${esc(sup.short)} finishes on ${esc(fmtDay(protFinish))}, ${protSlack > 0 ? plural(protSlack, "day") + " before" : protSlack === 0 ? "on" : plural(-protSlack, "day") + " after"} ${esc(dl.short)}. That is a tension about the antigen. It does not date the sequence.</p>
+  </section>
+
+  ${renderChoices()}
+
+  <section class="card" id="clocks">
+    <h2>The same question on one setting of your choosing</h2>
+    <p class="small muted" style="margin-bottom:8px"><strong>The four controls below govern this figure, the table under it and the curve further down.</strong> Drawn now on ${settingsNow}. The page opens on one setting so that there is a picture; move any control and everything below it redraws, this sentence included. The first ${det.rows.length - 1} starts are dates the sequence may have been in hand. None of them is the day the virus arrived. Who held a sequence on each of those days is <a href="#who-held">set out below</a>. The last is not a sequence date at all: it is a protein-in-hand control. Those rows then add a 7-day in-house antigen, our estimate. The protein row does not. On the setting now showing, ${STATE.runDays} days plus a ${STATE.tailDays}-day write-up, protein in hand on ${esc(sup.short)} finishes on ${esc(fmtDay(protFinish))}, ${protSlack > 0 ? plural(protSlack, "day") + " before" : protSlack === 0 ? "on" : plural(-protSlack, "day") + " after"} the deadline.</p>
+    <div class="ctrl-grid">
+      <div class="ctrl-row">
+        <span class="ctrl-lbl">Deadline</span>
+        <div class="seg">
+          ${DL_OPTS.map(o => `<label><input type="radio" name="dl" value="${o.key}"${STATE.dl === o.key ? " checked" : ""}><span>${esc(o.label)}</span></label>`).join("")}
+        </div>
+      </div>
+      <div class="ctrl-row">
+        <span class="ctrl-lbl">Run length</span>
+        <div class="seg">
+          ${RUN_OPTS.map(o => `<label><input type="radio" name="runDays" value="${o.v}"${STATE.runDays === o.v ? " checked" : ""}><span>${esc(o.label)}</span></label>`).join("")}
+        </div>
+      </div>
+      <div class="ctrl-row">
+        <span class="ctrl-lbl">Write-up tail</span>
+        <div class="seg">
+          ${[[3,"3 d (supernatant, v1)"],[5,"5 d (short slack)"],[11,"11 d (expansion and ascites, which v1 does not describe)"]].map(([v,l]) => `<label><input type="radio" name="tailDays" value="${v}"${STATE.tailDays === v ? " checked" : ""}><span>${l}</span></label>`).join("")}
+        </div>
+      </div>
+      <div class="ctrl-row">
+        <span class="ctrl-lbl">S1 in lab</span>
+        <div class="seg">
+          ${SUPPLY_OPTS.map(o => `<label><input type="radio" name="supply" value="${o.v}"${STATE.supply === o.v ? " checked" : ""}><span>${esc(o.short)}</span></label>`).join("")}
+        </div>
+      </div>
+    </div>
+    <p style="margin:14px 0 8px;font-weight:700">Does this setting finish by the deadline?</p>
+    <div class="svg-box paper">${renderQuestionFigure()}
+      <div class="fig-legend">
+        <span><i style="background:#fbf2de;border:1px solid #b77d00"></i>antigen, 7 days on a sequence start, none on the protein start</span>
+        <span><i style="background:#f1f0ec;border:1px solid #b9b6aa"></i>the run the controls are set to</span>
+        <span><i style="background:#faf9f5;border:1px solid #b9b6aa"></i>write-up, dashed</span>
+      </div>
+    </div>
+    <div class="table-wrap" style="margin-top:12px">
+      <table>
+        <thead><tr><th>${det.rows.length} starts</th><th class="nowrap">Start</th><th class="nowrap">Needed</th><th class="nowrap">Available</th><th class="nowrap">Finish</th><th class="nowrap">Margin</th></tr></thead>
+        <tbody>
+          ${det.rows.map(r => {
+            const need = r.ag + r.run + r.tail;
+            const avail = gap(r.start, dl.date);
+            const slack = avail - need;
+            const fin = addDays(r.start, need);
+            return `<tr><td><strong>${esc(r.label)}</strong>${r.src ? ref(r.src) : ""}<br><span class="small muted">${esc(r.sub)}</span></td>
+              <td class="nowrap">${esc(shortDay(r.start))}</td><td class="nowrap"><code>${need} d</code></td><td class="nowrap"><code>${avail} d</code></td>
+              <td class="nowrap">${esc(shortDay(fin))}</td>
+              <td class="nowrap"><strong class="${slack >= 0 ? "c-ok" : "c-bad"}">${slack > 0 ? "+" + slack + " d" : slack === 0 ? "0 d" : slack + " d"}</strong></td></tr>`;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
+    <p style="margin:18px 0 4px;font-weight:700">The workings. What start date does each protocol imply?</p>
+    <p class="small muted" style="margin-bottom:8px">Each line runs backward from 7 February 2020, the bioRxiv submission that names 7D2, because that is the date Relman used. It does not follow the deadline selected above, and no date on it is a finding. The paper itself describes no procedure.</p>
+    <div class="svg-box paper">${renderWorkingsFigure()}
+      <div class="fig-legend">
+        <span><i style="background:#fbf2de;border:1px solid #b77d00"></i>make the S1 antigen. 7 days is the short in-house figure used on the email line. 7 to 12 days is the range behind 9–16 December. Neither length is in the email.</span>
+        <span><i style="background:#f1f0ec;border:1px solid #b9b6aa"></i>immunise, fuse and screen. 43 days is the email, two doses three weeks apart. 66 to 94 days is the published conventional range: OHSU hybridoma core, supernatants on day 66; Thermo Fisher custom protocol, screening on day 94; Greenfield, <em>Antibodies</em>, 2nd ed., ch. 7, seldom takes less than two months.</span>
+        <span><i style="background:#faf9f5;border:1px solid #b9b6aa"></i>write-up. The drawn tail is 3 days. The 19 October end is 12 days of antigen, 94 days of the protocol, and 5 days to write it up. That write-up length is ours: version 1 used an unpurified supernatant.</span>
+      </div>
+    </div>
+    <p class="small muted" style="margin-top:8px">On the email, 43 days plus an antigen of 7 to 12 days and a write-up of 3 to 5 puts the sequence in hand on 9 to 16 December. The bar draws the short end of that sum, 7 + 43 + 3, which starts on 16 December. On the conventional protocols the same antigen and write-up put it between 19 October and 23 November: 7 + 66 + 3 lands on 23 November, and 12 + 94 + 5 lands on 19 October. Nothing else on this page supports a start that early.</p>
+  </section>
+
+
+  <section class="card" id="curve">
+    <h2>Sensitivity: how often a drawn chain finishes by ${esc(fmtDay(dl.date))}</h2>
+    <p class="small muted">Drawn on the same settings as the figure above, <a href="#clocks">set there</a>: ${settingsNow}. This is not a distribution of the date. It is how often the duration prior finishes in time. The figure above is the arithmetic; these percentages move with the shape parameter and do not move that arithmetic.</p>
+
+    <div class="svg-box">${renderCurveSvg()}</div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="d">27 Dec 2019${ref("E10")}</div><div class="v">${pc(p27)}</div><div class="s">Vision Medicals handover (${gap("2019-12-27", dl.date)} d)</div></div>
+      <div class="kpi"><div class="d">28 Dec 2019${ref("E11")}</div><div class="v">${pc(p28)}</div><div class="s">IPB-CAMS GenBank submission (${gap("2019-12-28", dl.date)} d)</div></div>
+      <div class="kpi"><div class="d">5 Jan 2020${ref("E17")}</div><div class="v">${pc(p05)}</div><div class="s">Official genome (${gap("2020-01-05", dl.date)} d)</div></div>
+      <div class="kpi"><div class="d">11 Jan 2020${ref("E13")}</div><div class="v">${pc(p11)}</div><div class="s">Public release (${gap("2020-01-11", dl.date)} d)</div></div>
+      <div class="kpi bad"><div class="d">${esc(sup.short)} (protein)${sup.src ? ref(sup.src) : ""}</div><div class="v">${pc(pSup)}</div><div class="s">3 stages only (${gap(STATE.supply, dl.date)} d) &mdash; ${esc(sup.desc)}</div></div>
+    </div>
+    <p class="small muted" style="margin-top:10px">
+      Crossing under a half (pooled Weibull and lognormal, &rho; = ${STATE.rho}): <strong>${eb ? esc(fmtDay(eb)) : "before 1 Dec 2019"}</strong>, the first day below a half. The day before is the last day still at or above it. These percentages are a duration prior, not a probability for the date. The assumption behind 2 February is stated in the verdict.
+    </p>
+
+    <div class="frame">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+        <h3>Sensitivity and model assumptions</h3>
+        <button type="button" class="reset" id="reset-model">Reset defaults</button>
+      </div>
+      <div class="ctrl-grid">
+        <div class="ctrl-row">
+          <span class="ctrl-lbl">Clock axis</span>
+          <div class="seg">
+            <label><input type="radio" name="clock" value="sequence"${STATE.clock === "sequence" ? " checked" : ""}><span>From sequence (4 stages)</span></label>
+            <label><input type="radio" name="clock" value="protein"${STATE.clock === "protein" ? " checked" : ""}><span>From S1 protein (3 stages)</span></label>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-lbl">Family</span>
+          <div class="seg">
+            ${[["robust","Pooled (Weibull + lognormal)"],["weibull","Weibull"],["lognormal","Lognormal"],["peaked","Beta(3,3) bounded"],["uniform","Uniform bounded"]].map(([k,l]) => `<label><input type="radio" name="shape" value="${k}"${STATE.shape === k ? " checked" : ""}><span>${l}</span></label>`).join("")}
+          </div>
+        </div>
+      </div>
+      <div class="sliders">
+        <label><span class="hd"><span>Weibull shape <code>k</code></span><b>${STATE.k}</b></span>
+          <input type="range" name="k" min="0" max="${F.params.weibull.length - 1}" step="1" value="${Math.max(0, F.params.weibull.indexOf(STATE.k))}">
+          <span class="hint">1.2 piles near floor &middot; 4.0 tightens to middle</span></label>
+        <label><span class="hd"><span>Lognormal &sigma;</span><b>${STATE.sigma}</b></span>
+          <input type="range" name="sigma" min="0" max="${F.params.lognormal.length - 1}" step="1" value="${Math.max(0, F.params.lognormal.indexOf(STATE.sigma))}">
+          <span class="hint">0.2 nearly symmetric &middot; 0.8 long right tail</span></label>
+        <label><span class="hd"><span>Shared urgency &rho;</span><b>${STATE.rho}</b></span>
+          <input type="range" name="rho" min="0" max="${F.rhos.length - 1}" step="1" value="${Math.max(0, F.rhos.indexOf(STATE.rho))}">
+          <span class="hint">0 independent &middot; 1 single dial across stages</span></label>
+      </div>
+      <p class="small muted">${sensLine} Key limitations: two of the four stage ranges (<code>antigen 7–12 d</code>, <code>tail 1–5 d</code>) are unsourced estimates; Stage 2's 7-day floor comes from a single-shot <em>plasmid DNA</em> IgM paper (Yu 2005${ref("E19")}) while Stage 1 models <em>purified protein</em> expression; and the pooled average weights 6 arbitrary Weibull <code>k</code> values and 5 arbitrary lognormal <code>&sigma;</code> values equally.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Three ways to reconcile the <code>(Sino biological)</code> sentence</h2>
+    <p class="small muted" style="margin-bottom:8px">The parenthesis names a supplier and nothing else${ref("E04")}. The records of that supplier do not all speak to the same thing${ref("E07")}. The 22 January filing is the RBD launch. The 23 January date is a press report of S1 <em>production</em>. The 24 January archive offers S1 on the landing page and carries no catalogue number. The 1 February investor note still calls S1 forthcoming. <code>40591-V08H</code> is first visible on 14 February. A reagent can exist before it is listed, so the catalogue date is an upper bound on listing, not on the protein.</p>
+    <div class="two-col">
+      <div class="note ok"><strong>1. An aliquot before the listing</strong><br>Sino Biological sent S1 to this group before any catalogue date. Ordinary, innocent, and the explanation a procurement record would settle. Nothing in the filings can rule it out.</div>
+      <div class="note"><strong>2. The Methods and the email describe different proteins</strong><br>Bao&rsquo;s 2026 email says a protein was synthesized from a partial sequence and names no supplier${ref("E08")}. The parenthesis names Sino Biological. Both cannot be the full account.</div>
+    </div>
+    <p class="small muted" style="margin-top:8px"><strong>3. A faster run, or a custom order.</strong> Nothing here attests either. The company&rsquo;s advertised custom turnaround is four to eight weeks${ref("E35")}, slower than the eleven days it claims for its own catalogue proteins. A crash job need not run to the advertisement. If it ran at catalogue speed, the clock starts on the day the sequence was handed to the company, which on this reading is before the sequence was public. That is a permitted reading of the parenthesis, not a shown one.</p>
+  </section>
+
+  <section class="card" id="who-held">
+    <h2>Who held a sequence, and when</h2>
+    <p class="small muted" style="margin-bottom:10px">These lines are dates a sequence, or an analysis of one, was in somebody&rsquo;s hands. They are not dates this laboratory had the virus. The virus, strain HB-01, is in the short list under this one. IPB-CAMS, the institute on the 27 and 28 December lines, is affiliation 3 of Bao et al., eight co-authors including Lili Ren${ref("E05")}. The four starts above take 27 December, 5 January and 11 January from this list.</p>
+    <div class="leg">
+      <span><span class="tg t-del">removed</span>reported in China, then taken down</span>
+      <span><span class="tg t-cn">Chinese</span>reported in China at the time</span>
+      <span><span class="tg t-off">official</span>the official account</span>
+      <span><span class="tg t-out">outside</span>a record held outside China</span>
+    </div>
+    <dl>
+      <dt>26 Dec</dt><dd><span class="tg t-del">removed</span>A Wuhan hospital sends BGI a sample${ref("E27,E28")}.</dd>
+      <dt>27 Dec</dt><dd><span class="tg t-cn">Chinese</span>Vision Medicals has a near-full genome. It alerts Tongji hospital, the local disease-control system and the Institute of Pathogen Biology at CAMS, and shares the sequence with that institute the same day${ref("E10")}.</dd>
+      <dt>27 Dec, pm</dt><dd><span class="tg t-cn">Chinese</span>Tongji asks Jinyintan to take the patient. Jinyintan asks Vision Medicals for the sequence and passes it to the Wuhan Institute of Virology in a call at about 10 p.m.${ref("E29")}</dd>
+      <dt>28 Dec</dt><dd><span class="tg t-out">outside</span>Lili Ren, of that institute, lodges a genome at GenBank. HHS has confirmed it was nearly identical to the sequence China CDC made public on 10 January${ref("E11")}.</dd>
+      <dt>28&ndash;30 Dec</dt><dd><span class="tg t-cn">Chinese</span>CAMS has completed its own analysis. Vision Medicals carries it, with their own, to report in person in Wuhan on the 29th and 30th${ref("E21")}.</dd>
+      <dt>29 Dec</dt><dd><span class="tg t-del">removed</span>BGI&rsquo;s sequencing is finished. It reaches the municipal health commission by 1 January${ref("E27,E28")}.</dd>
+      <dt>1 Jan</dt><dd><span class="tg t-del">removed</span>Hubei&rsquo;s health commission tells a genomics company to stop testing Wuhan samples and destroy those it holds${ref("E27")}.</dd>
+      <dt>2 Jan</dt><dd><span class="tg t-off">official</span>The Wuhan Institute of Virology sequences the genome from Jinyintan samples${ref("E28")}.</dd>
+      <dt>3 Jan</dt><dd><span class="tg t-del">removed</span>The National Health Commission orders institutions not to publish information about the disease, and laboratories to move or destroy their samples${ref("E27,E28")}.</dd>
+      <dt>3 Jan</dt><dd><span class="tg t-off">official</span>China CDC completes sequencing, by its own experts&rsquo; account in the <em>NEJM</em>. China&rsquo;s official timeline says 7 January${ref("E28")}.</dd>
+      <dt>5 Jan</dt><dd><span class="tg t-out">outside</span>Zhang Yongzhen&rsquo;s team at Fudan received a Wuhan Central Hospital sample on 3 January. On 5 January it has the genome and reports it to the National Health Commission${ref("E17")}.</dd>
+      <dt>9 Jan</dt><dd><span class="tg t-out">outside</span>Edward Holmes sets a 24-hour ultimatum${ref("E13")}.</dd>
+      <dt>11 Jan</dt><dd><span class="tg t-out">outside</span>Zhang&rsquo;s team posts on virological.org at 9:08 a.m. China time. China CDC and two other teams post to GISAID later that day${ref("E13,E28")}.</dd>
+    </dl>
+    <p class="hold-note">By the end of 28 December at least four institutions held the sequence or an analysis of it, and one of them co-authored this paper. The page draws no conclusion from the two January instructions beyond what they say.</p>
+    <p class="hold-note"><strong>The tags say what kind of record a line rests on.</strong> This was reported inside China during the window of reporting in early 2020, and much of it has since gone${ref("E32")}. <em>Removed</em> marks the four lines that rest on Caixin&rsquo;s gene-sequencing investigation, published in Chinese on 26 February 2020 and taken down. A Hong Kong account of the censorship records that it &ldquo;was quickly removed online but netizens archived the report&rdquo;${ref("E31")}. <em>Chinese</em> marks the first-hand accounts published in the same window, chiefly the Vision Medicals researcher&rsquo;s own blog of 28 January 2020. The collection they come from says the articles in it have often since been deleted, but says it of the set rather than of any one item, so the stronger word is not used for them. <em>Outside</em> is a record held outside China, such as the NIH files the House committee obtained.</p>
+    <p class="hold-note">The chronology cited here is not consistent with itself on BGI. One passage dates the completed sequencing to 26 December. Its own entries have the sample arriving that day. The later date is used, because it is what Caixin says read directly, and a laboratory cannot finish before the sample lands. That chronology also calls BGI the first to complete a sequence, which holds only on its earlier date. Chronologies of these weeks were written before the Vision Medicals material was known.</p>
+    <p class="hold-note">A Beijing meeting sometimes attached to 28&ndash;30 December is not in Gou or Caixin. Those accounts describe the trip to Wuhan on 29 and 30 December, carrying both analyses${ref("E21")}.</p>
+
+    <h3>The laboratory&rsquo;s own dates</h3>
+    <p class="small muted" style="margin-bottom:8px">These are not holdings of a sequence. They are the institute&rsquo;s account of its animal work${ref("E33")}.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th class="nowrap">Date</th><th>What the chronology says</th></tr></thead>
+        <tbody>
+          <tr><td class="nowrap"><strong>31 Dec</strong></td><td>ILAS brings its animal biosafety level 3 laboratory into service${ref("E33")}.</td></tr>
+          <tr><td class="nowrap"><strong>7 Jan</strong></td><td>ILAS completes an analysis of which animals were susceptible${ref("E33")}. The chronology states the analysis. That it was done from sequence is an inference about the task, not something the source says.</td></tr>
+          <tr><td class="nowrap"><strong>23 Jan</strong></td><td>ILAS receives the virus and begins animal infections the same day${ref("E33")}. From this day to 2 February is ten days, the length of the weight curve in the first preprint${ref("E24")}. Those animal panels are tight against the Nature receipt. The antibody deadline does not depend on them.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin-top:10px"><a href="#questions" data-tab="questions">See the 7 open questions &rarr;</a> &nbsp;&middot;&nbsp; <a href="#archive" data-tab="archive">Browse the 22 scored hypotheses &rarr;</a></p>
+  </section>`;
+}
+
+/* ---------- Tab 2: Open questions ---------- */
+function renderQuestions() {
+  return `
+  <section class="card">
+    <h2>Open questions (${R.questions.length})</h2>
+    <p class="small muted">Questions about the record itself—kept separate from editorial tasks. Only the authors or vendor datasheets can settle the decisive ones.</p>
+  </section>
+  ${R.questions.map(q => {
+    const cls = q.state === "blocked" ? "c-bad" : q.state === "answered" ? "c-ok" : "c-warn";
+    return `<article class="hyp" style="--lc:var(--${q.decisive ? "ok" : "mute"})">
+      <div class="top">
+        <span class="rank">${esc(q.id)}</span>
+        <span class="title">${esc(q.q)}</span>
+        ${q.decisive ? `<span class="pill c-ok">decisive</span>` : ""}
+        <span class="pill ${cls}">${esc(q.state)}</span>
+      </div>
+      <dl class="kv">
+        <dt>Why it matters</dt><dd>${esc(q.why)}</dd>
+        <dt>What answers it</dt><dd>${esc(q.answered_by)}</dd>
+        ${q.asked ? `<dt>Put to them</dt><dd>${esc(q.asked)}</dd>` : ""}
+        <dt>Channel</dt><dd>${esc(q.owner)}</dd>
+      </dl>
+    </article>`;
+  }).join("")}`;
+}
+
+/* ---------- Tab 3: Hypothesis archive ---------- */
+/* The bands are the judge's own grouping, carried in ranked.json beside the
+   hypotheses. The page names none of them itself. */
+const BAND_LABEL = R.band_labels || {};
+const BAND_ORDER = Object.keys(BAND_LABEL);
+const BAND_COUNT = id => R.hypotheses.filter(h => h.band === id).length;
+function renderArchive() {
+  const hs = R.hypotheses.filter(h => STATE.bandFilter === "all" || h.band === STATE.bandFilter);
+  return `
+  <section class="card">
+    <h2>Hypothesis archive (${R.hypotheses.length} blind entries)</h2>
+    <p class="small muted">${R.contributors.length} threads filed ${R.hypotheses.length} readings, blind to one another. A judge scored them against a rubric fixed before any of them was written, with the authors withheld, out of ${R.max_total}. This archive asks whether the antibody forces a sequence date; the finding tab asks the narrower question, about the antigen the Methods name. The scores are as filed and this page does not rescore them. Nothing is removed from the archive, the readings that failed included. Survival is the one score the judge could not award from the page alone: 5 means the named falsifier was sought and the reading survived it, 1 that it was not sought.</p>
+    <div class="toolbar" style="margin-top:10px">
+      <div class="seg">
+        ${[["all", `All (${R.hypotheses.length})`], ...BAND_ORDER.map(k => [k, `${BAND_LABEL[k]} (${BAND_COUNT(k)})`])].map(([k, l]) => `<label><input type="radio" name="bandFilter" value="${k}"${STATE.bandFilter === k ? " checked" : ""}><span>${esc(l)}</span></label>`).join("")}
+      </div>
+    </div>
+  </section>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th class="nowrap">#</th><th class="nowrap">Score</th><th>Hypothesis</th><th class="nowrap">Band</th><th class="nowrap">Seq date</th><th class="nowrap">Lane</th></tr></thead>
+      <tbody>
+        ${hs.map(h => `<tr${h.superseded ? ' class="muted"' : ""}>
+          <td class="nowrap"><strong>${h.rank ?? "—"}</strong></td>
+          <td class="nowrap"><code>${h.total ?? "—"}/${R.max_total}</code></td>
+          <td><a href="#hyp-${esc(h.key.replace("/","-"))}">${esc(h.label)}</a>${h.superseded ? ' <span class="pill c-mute">superseded</span>' : ""}</td>
+          <td class="nowrap">${esc(BAND_LABEL[h.band] || "—")}</td>
+          <td class="nowrap">${h.seq_dates.length ? esc(shortDay(h.seq_dates[0])) : "—"}</td>
+          <td class="nowrap"><span class="lane-tag" style="--lc:var(--lane-${h.lane === "prover" ? "prover" : "explorer"})">${esc(h.lane)}</span></td>
+        </tr>`).join("")}
+      </tbody>
+    </table>
+  </div>
+
+  ${hs.map(h => {
+    const lane = h.lane === "prover" ? "prover" : "explorer";
+    const s = h.score || {};
+    const dims = [["coverage","Coverage",5],["support","Evidence",5],["parsimony","Parsimony",3],["falsifiability","Falsifiable",3],["survival","Survival",5]];
+    return `<article class="hyp${h.superseded ? " sup" : ""}" style="--lc:var(--lane-${lane})" id="hyp-${esc(h.key.replace("/","-"))}">
+      <div class="top">
+        <span class="rank">#${h.rank ?? "—"}</span>
+        <span class="title">${esc(h.label)}</span>
+        <span class="lane-tag">${esc(h.lane)}</span>
+        <span class="pill c-ok">${h.total ?? "—"}/${R.max_total}</span>
+        ${h.superseded ? `<span class="pill c-mute">superseded</span>` : ""}
+      </div>
+      <p>${esc(h.statement)}</p>
+      ${(h.notes || []).map(nt => `<div class="note"><strong>Note on the record.</strong> On &ldquo;${esc(nt.on)}&rdquo;: ${esc(nt.says)}${nt.src ? ref(nt.src) : ""} The entry above is as filed and is not altered.</div>`).join("")}
+      <div class="bars">
+        ${dims.map(([k, lbl, max]) => {
+          const v = s[k], pct = v == null ? 0 : (v / max) * 100;
+          return `<span>${lbl}</span><span class="bar"><i style="width:${pct}%"></i></span><span class="bar-n">${v ?? "—"}/${max}</span>`;
+        }).join("")}
+      </div>
+      <details>
+        <summary>Falsifier, assumptions &amp; reasoning</summary>
+        <dl class="kv">
+          <dt>Implied date</dt><dd>${esc(h.implied_sequence_date || "Breaks the chain rather than moving the date.")}</dd>
+          <dt>Falsifier</dt><dd>${esc((h.falsifier || {}).datum || "—")}</dd>
+          ${(h.posits || []).length ? `<dt>Assumes</dt><dd>${h.posits.map(esc).join(" · ")}</dd>` : ""}
+          ${(() => {
+            /* The archive entry cites evidence ids. Those the pack holds are shown as
+               ids a reader can look up; the rest are counted, not hidden. */
+            const cited = h.supporting_evidence || [];
+            const inPack = cited.filter(id => EV_MAP.has(id));
+            const outside = cited.length - inPack.length;
+            if (!cited.length) return "";
+            return `<dt>Evidence cited</dt><dd>${inPack.map(id => `<code>${esc(id)}</code>`).join(" ") || "—"}${outside ? ` <span class="muted small">(and ${outside} id${outside > 1 ? "s" : ""} not in the pack)</span>` : ""}</dd>`;
+          })()}
+          ${(h.prover || {}).result ? `<dt>Prover note</dt><dd>${esc(h.prover.result)}</dd>` : ""}
+          ${h.verdict ? `<dt>Judge verdict</dt><dd>${esc(h.verdict)}</dd>` : ""}
+        </dl>
+        ${h.reasoning ? `<p class="small muted" style="margin-top:8px">${esc(h.reasoning)}</p>` : ""}
+      </details>
+    </article>`;
+  }).join("")}`;
+}
+
+/* ---------- Tab 4: Sources & method (merged!) ---------- */
+function renderSources() {
+  const q = STATE.srcQuery.trim().toLowerCase();
+  const ev = R.evidence.filter(e => !q || (e.id + " " + e.claim + " " + e.source + " " + e.caution).toLowerCase().includes(q));
+  return `
+  <section class="card">
+    <h2>Method, calibration &amp; limits</h2>
+    ${MISSING.size
+      ? `<div class="note bad"><strong>Broken references:</strong> ${[...MISSING].map(esc).join(", ")}. A claim on this page cites an id the pack does not hold, and shows as a marker where its number should be.</div>`
+      : `<p class="small muted">Every reference on this page resolves to an item in the pack below.</p>`}
+    <p class="small">The four stages, and the range each is drawn over. The table is generated from the model, so it cannot differ from what was sampled.</p>
+    <div class="table-wrap" style="margin:10px 0">
+      <table>
+        <thead><tr><th>Stage</th><th class="nowrap">Range (d)</th><th>Where the range comes from</th></tr></thead>
+        <tbody>
+          ${F.stages.map(st => `<tr>
+            <td><strong>${esc(st.label)}</strong></td>
+            <td class="nowrap"><code>${st.lo}&ndash;${st.hi}</code></td>
+            <td>${esc(st.note)}${st.src ? ref(st.src) : ` <span class="pill c-warn">our estimate</span>`}</td>
+          </tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">The four stages run in series, so the chain cannot finish in fewer than
+      ${F.chain_min} days with every one of them at its published fastest at once. Where a start date
+      leaves fewer days than that, the figure is a floor rather than a vanishing chance.</p>
+    <ul class="clean small muted">
+      <li><strong>Grades:</strong> <span class="grade grade-A">A</span> primary document inspected; <span class="grade grade-B">B</span> reputable secondary reporting or uninspected primary; <span class="grade grade-C">C</span> single uncorroborated claim / recollection.</li>
+      <li><strong>The 2 February date is grade <span class="grade grade-A">A</span></strong> and rests on the publisher: <em>Nature</em>&rsquo;s own deposited article history gives it as the date of receipt (<code>E03</code>). What that manuscript contained is not known outside the journal.</li>
+      <li><strong>Unsearched:</strong> the gated Chinese indexes, CNKI, Wanfang and SinoMed. Relman was not contacted, and neither were the authors beyond the letter of 19 December 2026.</li>
+      <li id="method-draws"><strong>Where the percentages come from.</strong> They are not a count of what happened. Each stage is drawn from a shifted Weibull or a shifted lognormal. The slow end of the published range is fitted as the 90th percentile, not the maximum, and the two families are averaged across their shape parameters. The stages also share one urgency factor, &rho;, a correlation: they are fast together or slow together. The table of runs under &ldquo;Which starts reach the deadline&rdquo; uses &rho; at the value selected on the finding tab, 0.5 unless it has been moved. It is not estimated from this experiment. 400,000 draws per configuration, 143 configurations, in <code>montecarlo.py</code>. The hard floors and the equal-weight grid are modelling choices, not empirical priors.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <div class="toolbar">
+      <h2 style="margin:0">Unified evidence &amp; source registry (${ev.length}/${R.evidence.length})</h2>
+      <input class="search" type="search" id="src-search" placeholder="Filter by ID, keyword, source…" value="${esc(STATE.srcQuery)}">
+    </div>
+  </section>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th class="nowrap">No.</th><th class="nowrap">ID</th><th class="nowrap">Date</th><th class="nowrap">Grade</th><th>Claim &amp; notes</th><th>Source</th></tr></thead>
+      <tbody>
+        ${ev.map(e => {
+          const idx = EV_MAP.get(e.id).num;
+          return `<tr id="src-${esc(e.id)}">
+            <td class="nowrap"><strong>${idx}</strong></td>
+            <td class="nowrap"><code>${esc(e.id)}</code></td>
+            <td class="nowrap">${e.date ? esc(fmtDay(e.date)) : "—"}</td>
+            <td class="nowrap"><span class="grade grade-${esc(e.grade)}">${esc(e.grade)}</span></td>
+            <td>${esc(e.claim)}
+              ${e.review_note ? `<div class="note" style="margin-top:6px;padding:6px 9px"><strong>Audit note:</strong> ${esc(e.review_note)}</div>` : ""}
+              ${e.caution ? `<div class="small muted" style="margin-top:5px"><strong>Caution:</strong> ${esc(e.caution)}</div>` : ""}
+              ${e.incomplete ? `<div class="small c-bad" style="margin-top:4px"><strong>Incomplete:</strong> ${esc(e.incomplete)}</div>` : ""}
+              ${e.open ? `<div class="small c-warn" style="margin-top:4px"><strong>Open:</strong> ${esc(e.open)}</div>` : ""}
+            </td>
+            <td class="small muted">${esc(e.source)}</td>
+          </tr>`;
+        }).join("")}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+/* ---------- Tabs & routing ---------- */
+const TABS = [
+  ["finding", "Finding", renderFinding],
+  ["questions", `Open questions (${R.questions.length})`, renderQuestions],
+  ["archive", "Hypothesis archive", renderArchive],
+  ["sources", "Sources & method", renderSources],
+];
+const HASH_ALIAS = { rank: "finding", twoq: "archive", evidence: "sources", method: "sources" };
+
+const tabsEl = document.getElementById("tabs");
+const panelsEl = document.getElementById("panels");
+tabsEl.innerHTML = TABS.map(([id, lbl]) => `<button role="tab" id="tab-${id}" aria-controls="p-${id}" aria-selected="false" data-id="${id}">${esc(lbl)}</button>`).join("");
+panelsEl.innerHTML = TABS.map(([id]) => `<section role="tabpanel" id="p-${id}" aria-labelledby="tab-${id}" hidden></section>`).join("");
+
+/* A tab that throws used to leave an empty panel and say nothing, which is how a
+   whole tab went missing once. A failure now shows in the tab itself. */
+function renderTab(id) {
+  const entry = TABS.find(t => t[0] === id);
+  if (!entry) return;
+  const panel = document.getElementById("p-" + id);
+  try {
+    panel.innerHTML = entry[2]();
+  } catch (err) {
+    panel.innerHTML = `<section class="card"><div class="note bad"><strong>This tab could not be built.</strong> ${esc(entry[1])} reads a field that <code>ranked.json</code> or <code>feasibility.json</code> does not carry: <code>${esc(String(err && err.message || err))}</code>. The data is intact; the page is at fault. Every other tab is unaffected.</div></section>`;
+  }
+}
+function showTab(rawId) {
+  const id = HASH_ALIAS[rawId] || rawId;
+  const valid = TABS.some(t => t[0] === id) ? id : "finding";
+  TABS.forEach(([t]) => {
+    document.getElementById("tab-" + t).setAttribute("aria-selected", String(t === valid));
+    const p = document.getElementById("p-" + t);
+    p.hidden = t !== valid;
+    if (t === valid && !p.innerHTML) renderTab(t);
+  });
+}
+
+tabsEl.addEventListener("click", e => {
+  const b = e.target.closest("button[data-id]");
+  if (!b) return;
+  location.hash = b.dataset.id;
+  showTab(b.dataset.id);
+});
+
+document.addEventListener("change", e => {
+  const n = e.target.name;
+  if (!n) return;
+  if (n === "dl" || n === "supply" || n === "clock" || n === "shape") {
+    STATE[n] = e.target.value;
+    renderTab("finding");
+  } else if (n === "runDays" || n === "tailDays") {
+    STATE[n] = Number(e.target.value);
+    renderTab("finding");
+  } else if (n === "bandFilter") {
+    STATE.bandFilter = e.target.value;
+    renderTab("archive");
+  }
+});
+
+document.addEventListener("input", e => {
+  const n = e.target.name;
+  if (n === "k") { STATE.k = F.params.weibull[Number(e.target.value)]; renderTab("finding"); }
+  else if (n === "sigma") { STATE.sigma = F.params.lognormal[Number(e.target.value)]; renderTab("finding"); }
+  else if (n === "rho") { STATE.rho = F.rhos[Number(e.target.value)]; renderTab("finding"); }
+  else if (e.target.id === "src-search") {
+    const pos = e.target.selectionStart;
+    STATE.srcQuery = e.target.value;
+    renderTab("sources");
+    const box = document.getElementById("src-search");
+    if (box) { box.focus(); box.setSelectionRange(pos, pos); }
+  }
+});
+
+document.addEventListener("click", e => {
+  if (e.target.id === "reset-model") {
+    STATE.clock = "sequence";
+    STATE.shape = "robust";
+    STATE.k = F.param_default.weibull;
+    STATE.sigma = F.param_default.lognormal;
+    STATE.rho = F.rho_default;
+    renderTab("finding");
+    return;
+  }
+  const srcLink = e.target.closest("a[data-src]");
+  if (srcLink) {
+    e.preventDefault();
+    STATE.srcQuery = "";
+    renderTab("sources");
+    location.hash = "sources";
+    showTab("sources");
+    const row = document.getElementById("src-" + srcLink.dataset.src);
+    if (row) {
+      document.querySelectorAll("tr.hit").forEach(r => r.classList.remove("hit"));
+      row.classList.add("hit");
+      row.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+    return;
+  }
+  const tabLink = e.target.closest("a[data-tab]");
+  if (tabLink) {
+    e.preventDefault();
+    const target = tabLink.dataset.tab;
+    const anchor = (tabLink.getAttribute("href") || "").slice(1);
+    location.hash = target;
+    showTab(target);
+    const el = anchor && anchor !== target ? document.getElementById(anchor) : null;
+    if (el) el.scrollIntoView({ block: "start", behavior: "smooth" });
+    else window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+});
+
+addEventListener("hashchange", () => showTab(location.hash.slice(1)));
+/* Every tab is rendered once into nothing, so that ref() has met every id on the
+   page before the Sources tab reports which of them the pack does not hold. */
+TABS.forEach(t => { try { t[2](); } catch (err) { /* surfaced by renderTab when the tab is opened */ } });
+renderTab("finding");
+showTab(location.hash.slice(1) || "finding");
+})();
+</script>
+</body>
+</html>

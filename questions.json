@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "written": "2026-12-19",
+  "questions": [
+    {
+      "id": "Q1",
+      "q": "What is the IACUC or ethics approval number and date for the mouse IMMUNISATION that produced 7D2?",
+      "why": "It separates every hypothesis still standing. Each of the four leading readings names it as its falsifier and states in advance which way it falls. Nothing else in the archive does that.",
+      "answered_by": "The approval record held by ILAS / CAMS. BLL20001, the number printed in the paper, is institutional and covers the hACE2 challenge; it dates nothing.",
+      "owner": "Chinese sources",
+      "state": "open",
+      "decisive": true
+    },
+    {
+      "id": "Q2",
+      "q": "Is ZSGB-BIO secondary antibody ZDR-5307 gamma-chain or Fc specific, or H+L?",
+      "why": "The ILAS papers detect 7D2 with it. Gamma or Fc specific means it cannot detect an IgM primary, which rules out the single-shot fast route and pushes the surviving hypotheses back towards a conventional protocol and an earlier date. H+L detects IgM through the shared light chain and settles nothing.",
+      "answered_by": "The vendor datasheet. Not an institutional record, which makes this the cheapest decisive test left.",
+      "owner": "Chinese sources",
+      "state": "open",
+      "decisive": true
+    },
+    {
+      "id": "Q3",
+      "q": "Does a monoclonal called 7D2 against SARS-CoV spike exist anywhere in the Chinese literature before 2020?",
+      "why": "Three threads independently proposed that 7D2 is a recycled SARS-era clone. No thread found positive evidence. Until the Chinese literature is searched, 'no pre-2020 7D2 anywhere' is a claim about English sources only, and should be written that way.",
+      "answered_by": "CNKI, Wanfang or SinoMed. CNKI and Wanfang now sit behind a slider check. SinoMed redirects every search to a login and offers PUMC single sign-on, so it needs an institutional account, verified 19 Dec 2026 (NZ).",
+      "owner": "Chinese sources",
+      "state": "blocked"
+    },
+    {
+      "id": "Q4",
+      "q": "Does 7D2 bind SARS-CoV-1 spike?",
+      "why": "A cross-reactive antibody could have been raised against the old virus and found to work on the new one, which removes the need for an early sequence altogether. A SARS-CoV-2-specific one cannot have been made before the sequence existed.",
+      "answered_by": "No epitope, isotype or cross-reactivity datum for 7D2 has ever been published, in any of the six papers that use it or in Nature's Reporting Summary. Only the authors can answer it, or a bench test by someone holding the clone.",
+      "owner": "unassigned",
+      "state": "open"
+    },
+    {
+      "id": "Q5",
+      "q": "Why does the bioRxiv v1 Figure 3 legend call the anti-S reagent polyclonal when the Methods call it the monoclonal 7D2?",
+      "why": "The paper contradicts itself about what the antibody is. Either the legend is loose because the same sentence covers a genuinely polyclonal anti-hACE2 antibody, or the monoclonal attribution was written in late. The text cannot tell us which, and neither reading should be published as fact.",
+      "answered_by": "The authors, or an earlier draft of the manuscript.",
+      "owner": "unassigned",
+      "state": "open"
+    },
+    {
+      "id": "Q6",
+      "q": "Who made the S1 protein used as the immunogen, and from what?",
+      "why": "Relman's own article concedes Bao's email never said. The Methods name Sino Biological once, in a sentence covering both the immunogen and the ELISA screen, and the catalogue number that appears there is the screening antigen. If the immunogen was made in-house from sequence, the 22 January Sino Biological launch is not on the critical path at all.",
+      "answered_by": "Bao, or the laboratory's own procurement or synthesis record.",
+      "owner": "Gilles, by email to the authors",
+      "state": "open",
+      "asked": "Put to the corresponding author by email on 19 December 2026, copied to the first author, in these terms: when the laboratory obtained the S1 protein used to immunise the mice, and whether Sino Biological supplied it before the commercial launch. No reply when this page was last built."
+    },
+    {
+      "id": "Q7",
+      "q": "What did the manuscript Nature received on 2 February 2020 contain?",
+      "why": "It was the weakest load-bearing date in Relman's reconstruction. It matters less now, but not for the reason this entry used to give: the claim that 7D2 carried only a co-localisation panel in bioRxiv v1 was withdrawn on 19 December 2026 (E20's caution), because the Figure 3 legend assigns no reagent to a sub-panel and the methods put the laboratory antibody in the main set too. What stands is that the defensible terminus is the 7 February bioRxiv submission stem, which is grade A, where 2 February rests on an assumption that the submitted manuscript and the preprint are the same document.",
+      "answered_by": "Nature, if it will release it. Relman says he asked.",
+      "owner": "unassigned",
+      "state": "open"
+    }
+  ]
+}

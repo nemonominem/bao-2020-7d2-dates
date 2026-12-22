@@ -1,0 +1,4 @@
+# Only montecarlo.py needs this. build.py and bundle.py use the standard library.
+# Pinned because feasibility.json is compared exactly: numpy does not promise the
+# same random stream across versions. Verified with Python 3.13.5.
+numpy==2.1.3

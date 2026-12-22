@@ -1,0 +1,34 @@
+{
+  "_source": "JUDGMENT.md, the judge's own band table (section 'and the sorting is stark'). The three named bands are his; 'nodate' is every remaining reading, which implies no sequence date at all because it breaks the chain rather than moving it.",
+  "_note": "Keyed by hypothesis key, never by rank: rank is computed by build.py, and the judge banded 30 December with the CAMS genome rather than by date, so this cannot be derived from seq_dates.",
+  "labels": {
+    "early": "Earlier than the CAMS genome",
+    "cams": "The 27–28 December CAMS genome",
+    "official": "The official 3–11 January channel",
+    "nodate": "No sequence date implied"
+  },
+  "bands": {
+    "prover/H03": "early",
+    "explorer-chinese/H01": "early",
+    "explorer-documentary/H02": "early",
+    "prover/H01": "early",
+    "explorer-documentary/H01": "cams",
+    "prover/H04": "cams",
+    "explorer-documentary/H05": "cams",
+    "explorer-chinese/H04": "cams",
+    "prover/H07": "cams",
+    "explorer-documentary/H08": "cams",
+    "prover/H04.1": "official",
+    "explorer-documentary/H09": "official",
+    "explorer-chinese/H03": "official",
+    "explorer-documentary/H03": "official",
+    "explorer-documentary/H04": "official",
+    "explorer-chinese/H05": "nodate",
+    "prover/H05": "nodate",
+    "explorer-documentary/H07": "nodate",
+    "prover/H06": "nodate",
+    "explorer-chinese/H02": "nodate",
+    "explorer-documentary/H06": "nodate",
+    "prover/H02": "nodate"
+  }
+}
