@@ -1,6 +1,6 @@
 {
   "pack": "bao_7d2_evidence",
-  "version": 19,
+  "version": 20,
   "built": "2026-12-18",
   "scope": "Dated facts bearing on when the SARS-CoV-2 S1 sequence must have been in hand for monoclonal antibody 7D2 to exist when it is first reported. Facts only. No inference, no back-calculation, no preferred reading: explorers must derive those themselves.",
   "grades": {
@@ -102,13 +102,13 @@
     {
       "id": "E21",
       "date": "2019-12-28",
-      "claim": "By 29 or 30 December 2019 the Institute of Pathogen Biology, CAMS, had completed its own analysis of the sequence: Vision Medicals carried that analysis, with their own, to Wuhan on those dates to report in person. So CAMS was a party that did independent sequence analysis, not one that merely received a file.",
+      "claim": "By about the end of 28 December 2019 (inferred), the Institute of Pathogen Biology, CAMS, had completed its own analysis: Vision Medicals presented it, with their own, in Wuhan on 29 and 30 December. So CAMS was a party that did independent sequence analysis, not one that merely received a file.",
       "grade": "A",
       "source": "For the institute's own analysis: Xuejing Gou's own account, which has Vision Medicals carrying IPB-CAMS's analysis results, with their own, to Wuhan on 29 and 30 December 2019.",
-      "relevance": "This is the event the compressed '27 and 28 December' line lost. It is also what makes the institutional point: the institute that had the sequence and had analysed it itself by 29 or 30 December is the institute on the author list of the earliest animal-model paper (see E05).",
+      "relevance": "This is the event the compressed '27 and 28 December' line lost. It is also what makes the institutional point: the institute that had the sequence and had analysed it itself by about the end of 28 December (inferred) is the institute on the author list of the earliest animal-model paper (see E05).",
       "reference": true,
       "date_kind": "event",
-      "caution": "Xuejing Gou's account, read here in the project's archive, describes telephone contact with the hospital and the disease-control system on 27 and 28 December and then a trip in person to Wuhan on 29 and 30 December to report to them, carrying both Vision Medicals' analysis and IPB-CAMS's analysis results. Caixin, read in republication, says the same. What the post establishes first-hand is that IPB-CAMS had produced its own analysis by 29 or 30 December, because that analysis was carried to Wuhan. The other record of the institute's work on that date needs none of this: a complete genome was lodged at GenBank on 28 December (E11)."
+      "caution": "Documented: Xuejing Gou's account, read here in the project's archive, describes telephone contact with the hospital and the disease-control system on 27 and 28 December and then a trip in person to Wuhan on 29 and 30 December to report to them, carrying both Vision Medicals' analysis and IPB-CAMS's analysis results. Caixin, read in republication, says the same. Separately, a genome from the same institute was submitted to GenBank on 28 December (E11). Inferred: that the institute's analysis was finished by about the end of 28 December, since it was presented from the 29th. No source gives the time it was finished."
     },
     {
       "id": "E12",
