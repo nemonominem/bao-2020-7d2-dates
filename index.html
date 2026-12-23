@@ -198,7 +198,7 @@ footer div{border-top:1px solid var(--rule);padding-top:12px}
 <body>
 <header><div class="in">
   <h1>A paper and its own dates (Bao et al. 2020)</h1>
-  <p>On 18 December 2026 David Relman argued in the <a href="https://thebulletin.org/2026/12/overlooked-clues-in-a-2020-chinese-study-suggest-the-covid-virus-was-discovered-earlier-than-said/" target="_blank" rel="noopener noreferrer">Bulletin of the Atomic Scientists</a> that monoclonal antibody 7D2 implies the SARS-CoV-2 spike sequence was in hand earlier than the official timeline allows. This board tests that timing claim against the published record and scores competing explanations.</p>
+  <p>On 18 December 2026 David Relman argued in the <a href="https://thebulletin.org/2026/12/overlooked-clues-in-a-2020-chinese-study-suggest-the-covid-virus-was-discovered-earlier-than-said/" target="_blank" rel="noopener noreferrer">Bulletin of the Atomic Scientists</a> that monoclonal antibody 7D2 implies the SARS-CoV-2 spike sequence was in hand earlier than the official timeline allows. This board tests that timing claim against the published record and scores competing hypotheses.</p>
   <div class="meta">
     <span>David Relman was not contacted, and he has more access than this page does: he has corresponded with the authors and with <em>Nature</em>. The authors were written to on 19 December 2026 and had not replied when this page was last built.</span>
     <span><a href="#sources" data-tab="sources"><span id="meta-sources"></span> numbered sources</a></span>
@@ -593,7 +593,7 @@ function renderChoices() {
       return `On 2 February, the day Nature received the manuscript, a sequence in hand on 27 December gives the antibody work a ${at("2019-12-27", "feb2")} chance of being finished in time &mdash; that is, the share of simulated runs in which all four stages are done by the deadline. On 28 December the chance is ${at("2019-12-28", "feb2")}. Against 7 February the same two dates give ${at("2019-12-27", "feb7")} and ${at("2019-12-28", "feb7")}, and the public release of 11 January rises from ${at("2020-01-11", "feb2")} to ${at("2020-01-11", "feb7")}.`;
     })()} 2 February is the earlier and therefore the harder of the two, and it assumes the antibody work was already in the manuscript that was sent; 7 February is the day a file that contains 7D2 was approved${ref("E02,E23")}, and assumes nothing about what Nature received. Nothing available settles which of them binds the antibody, so both columns are printed and all three are on the control below.</p>
     <p>27 and 28 December are the two dates worth separating. On the 27th a near-complete genome reached the Institute of Pathogen Biology${ref("E10")}; on the 28th a complete genome from that institute was lodged at GenBank${ref("E11")}, and eight of this paper&rsquo;s authors give it as their affiliation${ref("E05")}.</p>
-    <p class="small muted">The percentage is not a count of what happened. Each stage is drawn from an assumed distribution, a Weibull or a lognormal, and the stages share one urgency factor, a correlation, so they run fast together or slow together. The figure uses that factor at ${STATE.rho}. Both are set out under <a href="#method-draws" data-tab="sources">Sources and method</a>. Nothing on this tab is weighted by the hypothesis archive. The archive ranks explanations and helps choose the open questions; it is reported beside the model, not inside it. The days under the percentage are the written-up chain in that row, and a minus sign finishes after the deadline. The 7-day antigen is this project&rsquo;s estimate.</p>
+    <p class="small muted">The percentage is not a count of what happened. Each stage is drawn from an assumed distribution, a Weibull or a lognormal, and the stages share one urgency factor, a correlation, so they run fast together or slow together. The figure uses that factor at ${STATE.rho}. Both are set out under <a href="#method-draws" data-tab="sources">Sources and method</a>. Nothing on this tab is weighted by the scores on the Hypotheses tab. The scores rank the hypotheses and help choose the open questions; they are reported beside the model, not inside it. The days under the percentage are the written-up chain in that row, and a minus sign finishes after the deadline. The 7-day antigen is this project&rsquo;s estimate.</p>
     <div class="table-wrap">
       <table style="font-size:13px">
         <thead><tr>
@@ -845,7 +845,7 @@ function renderQuestions() {
   return `
   <section class="card">
     <h2>Open questions (${R.questions.length})</h2>
-    <div class="note ok" style="margin:10px 0"><strong>What the scores are for: choosing what to ask.</strong> Each reading in the hypothesis archive names the record that would prove it wrong. The four highest-scoring readings, at 16 to 19 out of 21, all name the same missing record, that of the mouse immunisation or its approval. That is the case for Q1. The scores do not enter the simulation.</div>
+    <div class="note ok" style="margin:10px 0"><strong>What the scores are for: choosing what to ask.</strong> Each hypothesis names the record that would prove it wrong. The four highest-scoring hypotheses, at 16 to 19 out of 21, all name the same missing record, that of the mouse immunisation or its approval. That is the case for Q1. The scores do not enter the simulation.</div>
     <p class="small muted">Questions about the record itself—kept separate from editorial tasks. Only the authors or vendor datasheets can settle the decisive ones.</p>
   </section>
   ${R.questions.map(q => {
@@ -873,12 +873,18 @@ function renderQuestions() {
 const BAND_LABEL = R.band_labels || {};
 const BAND_ORDER = Object.keys(BAND_LABEL);
 const BAND_COUNT = id => R.hypotheses.filter(h => h.band === id).length;
+/* The mark on each hypothesis is read off its survival score, never typed. */
+const standing = h => {
+  const v = (h.score || {}).survival;
+  const m = v == null ? null : v === 0 ? ["c-bad", "ruled out"] : v === 1 ? ["c-warn", "contested"] : v >= 3 ? ["c-ok", "live"] : null;
+  return m ? ` <span class="pill ${m[0]}">${m[1]}</span>` : "";
+};
 function renderArchive() {
   const hs = R.hypotheses.filter(h => STATE.bandFilter === "all" || h.band === STATE.bandFilter);
   return `
   <section class="card">
-    <h2>Hypothesis archive (${R.hypotheses.length} blind entries)</h2>
-    <p class="small muted">${R.contributors.length} threads filed ${R.hypotheses.length} readings, blind to one another. A judge scored them against a rubric fixed before any of them was written, with the authors withheld, out of ${R.max_total}. This archive asks whether the antibody forces a sequence date; the finding tab asks the narrower question, about the antigen the Methods name. The scores are as filed and this page does not rescore them. The archive is a separate and dispassionate review of the explanations, scored blind against a rubric fixed before any of them was written, and it tests whether any reading of the record has been missed. Nothing is removed from the archive, the readings that failed included. Survival is the one score the judge could not award from the page alone: 5 means the named falsifier was sought and the reading survived it, 3 that it could not be obtained, 1 that contrary evidence was found but is not decisive, 0 that the reading was falsified.</p><div class="note ok" style="margin-top:10px"><ul class="clean"><li><strong>In the simulation: no effect.</strong> The percentages on the finding tab come from the duration model alone. Weighting it by these scores would mean a non-uniform prior over the accounts, a further layer of conditioning this model does not take, so no reading is removed or down-weighted on its score.</li><li><strong>In the open questions: an important one.</strong> The scores show which readings stand best, and their falsifiers show which records to ask for first.</li></ul></div>
+    <h2>Hypotheses (${R.hypotheses.length}, filed blind)</h2>
+    <p class="small muted">${R.contributors.length} threads filed ${R.hypotheses.length} hypotheses, blind to one another. A judge scored them against a rubric fixed before any of them was written, with the authors withheld, out of ${R.max_total}. This list asks whether the antibody forces a sequence date; the finding tab asks the narrower question, about the antigen the Methods name. The scores are as filed and this page does not rescore them. The list is a separate and dispassionate review of the hypotheses, scored blind against a rubric fixed before any of them was written, and it tests whether any hypothesis has been missed. Nothing is removed from the list, the hypotheses that failed included. Survival is the one score the judge could not award from the page alone: 5 means the named falsifier was sought and the hypothesis survived it, 3 that it could not be obtained, 1 that contrary evidence was found but is not decisive, 0 that the hypothesis was falsified. Each hypothesis is marked from that score: live at 3 or 5, contested at 1, ruled out at 0.</p><div class="note ok" style="margin-top:10px"><ul class="clean"><li><strong>In the simulation: no effect.</strong> The percentages on the finding tab come from the duration model alone. Weighting it by these scores would mean a non-uniform prior over the scenarios, a further layer of conditioning this model does not take, so no hypothesis is removed or down-weighted on its score.</li><li><strong>In the open questions: an important one.</strong> The scores show which hypotheses stand best, and their falsifiers show which records to ask for first.</li></ul></div>
     <div class="toolbar" style="margin-top:10px">
       <div class="seg">
         ${[["all", `All (${R.hypotheses.length})`], ...BAND_ORDER.map(k => [k, `${BAND_LABEL[k]} (${BAND_COUNT(k)})`])].map(([k, l]) => `<label><input type="radio" name="bandFilter" value="${k}"${STATE.bandFilter === k ? " checked" : ""}><span>${esc(l)}</span></label>`).join("")}
@@ -893,7 +899,7 @@ function renderArchive() {
         ${hs.map(h => `<tr${h.superseded ? ' class="muted"' : ""}>
           <td class="nowrap"><strong>${h.rank ?? "—"}</strong></td>
           <td class="nowrap"><code>${h.total ?? "—"}/${R.max_total}</code></td>
-          <td><a href="#hyp-${esc(h.key.replace("/","-"))}">${esc(h.label)}</a>${h.superseded ? ' <span class="pill c-mute">superseded</span>' : ""}</td>
+          <td><a href="#hyp-${esc(h.key.replace("/","-"))}">${esc(h.label)}</a>${standing(h)}${h.superseded ? ' <span class="pill c-mute">superseded</span>' : ""}</td>
           <td class="nowrap">${esc(BAND_LABEL[h.band] || "—")}</td>
           <td class="nowrap">${h.seq_dates.length ? esc(shortDay(h.seq_dates[0])) : "—"}</td>
           <td class="nowrap"><span class="lane-tag" style="--lc:var(--lane-${h.lane === "prover" ? "prover" : "explorer"})">${esc(h.lane)}</span></td>
@@ -911,11 +917,11 @@ function renderArchive() {
         <span class="rank">#${h.rank ?? "—"}</span>
         <span class="title">${esc(h.label)}</span>
         <span class="lane-tag">${esc(h.lane)}</span>
-        <span class="pill c-ok">${h.total ?? "—"}/${R.max_total}</span>
+        <span class="pill c-ok">${h.total ?? "—"}/${R.max_total}</span>${standing(h)}
         ${h.superseded ? `<span class="pill c-mute">superseded</span>` : ""}
       </div>
       <p>${esc(h.statement)}</p>
-      ${(h.notes || []).map(nt => `<div class="note"><strong>Note on the record.</strong> On &ldquo;${esc(nt.on)}&rdquo;: ${esc(nt.says)}${nt.src ? ref(nt.src) : ""} The entry above is as filed and is not altered.</div>`).join("")}
+      ${(h.notes || []).map(nt => `<div class="note"><strong>Note on the record.</strong> On &ldquo;${esc(nt.on)}&rdquo;: ${esc(nt.says)}${nt.src ? ref(nt.src) : ""} The hypothesis above is as filed and is not altered.</div>`).join("")}
       <div class="bars">
         ${dims.map(([k, lbl, max]) => {
           const v = s[k], pct = v == null ? 0 : (v / max) * 100;
@@ -1016,7 +1022,7 @@ function renderSources() {
 const TABS = [
   ["finding", "Finding", renderFinding],
   ["questions", `Open questions (${R.questions.length})`, renderQuestions],
-  ["archive", "Hypothesis archive", renderArchive],
+  ["archive", "Hypotheses", renderArchive],
   ["sources", "Sources & method", renderSources],
 ];
 const HASH_ALIAS = { rank: "finding", twoq: "archive", evidence: "sources", method: "sources" };

@@ -79,7 +79,7 @@ Functions are in `index.html` unless another file is named.
 | Tiles under the curve, "Crossing under a half" | `renderFinding`, `activeProb`, `evenBetDate` | same |
 | "Who held a sequence, and when" | `renderFinding` | text typed in the page, each line citing an item of `evidence.json` |
 | **Open questions tab** | `renderQuestions` | `questions.json` |
-| **Hypothesis archive tab** | `renderArchive` | `hypotheses/*.json`, totalled and ranked by `total` and `main` in `build.py` |
+| **Hypotheses tab** | `renderArchive` | `hypotheses/*.json`, totalled and ranked by `total` and `main` in `build.py` |
 | **Sources & method tab** | `renderSources` | `evidence.json`, and `STAGES` in `montecarlo.py` |
 
 ## The model

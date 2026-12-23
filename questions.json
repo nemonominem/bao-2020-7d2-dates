@@ -5,7 +5,7 @@
     {
       "id": "Q1",
       "q": "What is the IACUC or ethics approval number and date for the mouse IMMUNISATION that produced 7D2?",
-      "why": "It separates every hypothesis still standing. Each of the four leading readings names it as its falsifier and states in advance which way it falls. Nothing else in the archive does that.",
+      "why": "It separates every hypothesis still standing. Each of the four leading hypotheses names it as its falsifier and states in advance which way it falls. Nothing else among the hypotheses does that.",
       "answered_by": "The approval record held by ILAS / CAMS. BLL20001, the number printed in the paper, covers the hACE2 challenge and dates nothing. It is not an institution-wide number: a sibling 2020 study from the same institute carries No. BLL20010, so the series runs per study and a distinct approval for the immunisation should exist.",
       "owner": "Chinese sources",
       "state": "open",
