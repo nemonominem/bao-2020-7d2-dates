@@ -627,6 +627,26 @@ function renderChoices() {
 }
 
 /* ---------- Tab 1: Finding ---------- */
+/* What the page is about, first on the Finding tab. Its figures are computed at the default
+   shared factor, so that the controls further down do not move them. */
+function renderAbout() {
+  const at = k => poolAt(F.cdf, gap("2019-12-27", dlObj(k).date), F.rho_default);
+  const single = ["weibull", "lognormal"].flatMap(f => F.params[f].map(p => cdfVal(F.cdf, `${f}|${p}|${F.rho_default}`, gap("2019-12-27", dlObj("feb2").date))));
+  return `
+  <section class="card" id="about">
+    <h2>What is this work about?</h2>
+    <p>Bao et al. (2020) used a mouse antibody, 7D2, that the paper says was raised against the new virus&rsquo;s spike${ref("E04")}. Making one takes weeks. We already know a sequence was in hand in Beijing on 27 and 28 December 2019${ref("E10,E11")}. Is that early enough to explain the paper, or does the antibody need an earlier date?</p>
+    <p><strong>1. Hypotheses.</strong> Two explorers and a prover, working blind, each proposed ways to explain the antibody. The prover then attacked them all, and a separate judge scored them. It mirrors what a careful reader would do: try each hypothesis against the paper above all, and against the author&rsquo;s 2026 email${ref("E08")}, and name the record that would prove it wrong.</p>
+    <p><strong>2. Simulation.</strong> If work started on 27 December, could it finish in time? For 2 February, the day Nature received the paper, the blended answer is ${pc(at("feb2"))}, close to a coin toss. For 7 February, when the author approved the preprint, it is ${pc(at("feb7"))}. Like the average age of a class, a blend describes no single case, so the controls let you change the deadline and the shape of the ranges. This is a sensitivity analysis, not a measurement: laboratory steps have minimum times, and some ranges are our own estimates.</p>
+    <h3>What comes out of it</h3>
+    <ul class="clean">
+      <li><strong>Are 27 and 28 December enough?</strong> They can be, on a fast published protocol. That shows it was possible, not that it happened. On the schedule in the author&rsquo;s email they are too late, once the time to make the protein is counted.</li>
+      <li><strong>What moves the answer most?</strong> For 27 December, the shape assumed for the ranges, which takes the 2 February figure from ${pc(Math.min(...single))} to ${pc(Math.max(...single))}, and then the deadline.</li>
+      <li><strong>What should we ask next?</strong> The records that would settle it, starting with the approval for immunising the mice. The authors were written to on 19 December 2026.</li>
+    </ul>
+  </section>`;
+}
+
 function renderFinding() {
   const dl = dlObj(STATE.dl);
   const sup = supplyObj(STATE.supply);
@@ -655,7 +675,7 @@ function renderFinding() {
   const protFinish = addDays(STATE.supply, protRun);
   const protSlack = gap(STATE.supply, dl.date) - protRun;
 
-  return `
+  return `${renderAbout()}
   <section class="card verdict">
     <p class="big">The 7D2 antibody does not force a sequence before 27 December.</p>
     <p>The figures open on 2 February, the day Nature received the manuscript${ref("E03")}. That date binds the antibody only if the work was already in the file. The date is public. The file is not. Relman makes the same assumption and asks Nature for the version.</p>
