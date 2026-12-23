@@ -1,5 +1,5 @@
 {
-  "built": "2026-12-23T03:17:39Z",
+  "built": "2026-12-23T06:09:12Z",
   "timeline": {
     "anchors": [
       {
@@ -155,7 +155,7 @@
       "state": "open"
     }
   ],
-  "evidence_version": 21,
+  "evidence_version": 22,
   "max_total": 21,
   "band_labels": {
     "early": "Earlier than the CAMS genome",
@@ -186,7 +186,7 @@
   "problems": [],
   "evidence": {
     "pack": "bao_7d2_evidence",
-    "version": 21,
+    "version": 22,
     "built": "2026-12-18",
     "scope": "Dated facts bearing on when the SARS-CoV-2 S1 sequence must have been in hand for monoclonal antibody 7D2 to exist when it is first reported. Facts only. No inference, no back-calculation, no preferred reading: explorers must derive those themselves.",
     "grades": {
@@ -346,7 +346,7 @@
         "date": "2020-02-11",
         "grade": "A",
         "chart": false,
-        "claim": "In versions 1 and 2 of the bioRxiv preprint, posted 11 and 23 February 2020, the paper contradicts itself about the anti-S reagent. The Figure 3 legend calls it \"a polyclonal antibody against 2019-nCoV S protein\"; the Methods call it \"mouse monoclonal 7D2, laboratory preparation, 1:200\". Version 3, of 28 February 2020, rewords the legend: it no longer says polyclonal and names no clone, while the Methods still say mouse monoclonal 7D2. The record gives no reason for the change. The Methods also say what was used: \"The cell supernatant of 7D2 clone, binding to 2019-nCoV S1 protein, was collected for immunofluorescence analysis\", that is unpurified hybridoma supernatant, not a purified or isotyped antibody. In version 1, Figure 3 panels a to i use convalescent patient antisera and 7D2 appears only in the co-localisation panels j to q, so the antibody is not load-bearing for the submitted result.",
+        "claim": "In versions 1 and 2 of the bioRxiv preprint, posted 11 and 23 February 2020, the paper contradicts itself about the anti-S reagent. The Figure 3 legend calls it \"a polyclonal antibody against 2019-nCoV S protein\"; the Methods call it \"mouse monoclonal 7D2, laboratory preparation, 1:200\". Version 3, of 28 February 2020, rewords the legend: it no longer says polyclonal and names no clone, while the Methods still say mouse monoclonal 7D2. The record gives no reason for the change. The Methods also say what was used: \"The cell supernatant of 7D2 clone, binding to 2019-nCoV S1 protein, was collected for immunofluorescence analysis\", that is unpurified hybridoma supernatant, not a purified or isotyped antibody.",
         "source": "bioRxiv 10.1101/2020.02.07.939389v1, full text, read and verified directly 19 Dec 2026 (NZ). Panel split read from bioRxiv v1 directly, 18 Dec 2026. Versions compared on the full-text web pages of versions 1, 2 and 3 on bioRxiv, read 23 Dec 2026; still to be checked against the PDF of each version.",
         "relevance": "Two consequences. (1) What existed was a screened supernatant, so no purification, isotyping or characterisation time need be allowed for, which shortens the run and works against an early date rather than for it. (2) The legend and the Methods disagree about whether the reagent is polyclonal or the monoclonal 7D2, and that disagreement is in versions 1 and 2 of the preprint itself, not in anything Bao told Relman. It is gone from version 3. Separately, the defensible terminus is the 7 February bioRxiv submission stem, which is grade A, where 2 February rests on Relman's own footnote-2 assumption that the submitted manuscript and the preprint are the same document.",
         "caution": "An earlier version of this item claimed 7D2 was confined to the co-localisation panels j-q and so was not load-bearing for the submitted result. That does not hold and was withdrawn on 19 Dec 2026 (NZ). The Figure 3 legend assigns no reagent to a sub-panel, and the Methods' first immunofluorescence step uses an anti-S antibody and convalescent sera \"respectively\", so the laboratory antibody is in the a-i set too. Nothing may rest on \"7D2 is a garnish\".",
