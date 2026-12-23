@@ -38,8 +38,8 @@
     },
     {
       "id": "Q5",
-      "q": "Why does the bioRxiv v1 Figure 3 legend call the anti-S reagent polyclonal when the Methods call it the monoclonal 7D2?",
-      "why": "The paper contradicts itself about what the antibody is. Either the legend is loose because the same sentence covers a genuinely polyclonal anti-hACE2 antibody, or the monoclonal attribution was written in late. The text cannot tell us which, and neither reading should be published as fact.",
+      "q": "Why does the Figure 3 legend in bioRxiv versions 1 and 2 call the anti-S reagent polyclonal when the Methods call it the monoclonal 7D2?",
+      "why": "In versions 1 and 2 the paper contradicts itself about what the antibody is. Version 3, of 28 February 2020, rewords the legend without naming a clone, and gives no reason. Either the legend is loose because the same sentence covers a genuinely polyclonal anti-hACE2 antibody, or the monoclonal attribution was written in late. The text cannot tell us which, and neither reading should be published as fact.",
       "answered_by": "The authors, or an earlier draft of the manuscript.",
       "owner": "unassigned",
       "state": "open"
